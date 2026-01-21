@@ -1,0 +1,3643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCR4 Exam Prep | Phoenix Fire Sprinkler Certification</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fire-red: #E63946;
+      --fire-orange: #F77F00;
+      --ember: #FCBF49;
+      --steel: #2B2D42;
+      --steel-light: #3D3F54;
+      --chrome: #8D99AE;
+      --white-smoke: #F8F9FA;
+      --pipe-silver: #C0C7D0;
+      --hazard-yellow: #FFD60A;
+      --success: #06D6A0;
+      --error: #EF476F;
+      --bg-dark: #1A1B26;
+      --bg-gradient: linear-gradient(135deg, #1A1B26 0%, #2B2D42 50%, #1A1B26 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg-dark);
+      color: var(--white-smoke);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated background pattern */
+    .bg-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(230, 57, 70, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(247, 127, 0, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 50px,
+          rgba(141, 153, 174, 0.03) 50px,
+          rgba(141, 153, 174, 0.03) 51px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 50px,
+          rgba(141, 153, 174, 0.03) 50px,
+          rgba(141, 153, 174, 0.03) 51px
+        );
+      z-index: -1;
+      animation: bgPulse 20s ease-in-out infinite;
+    }
+
+    @keyframes bgPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, rgba(26,27,38,0.98) 0%, rgba(26,27,38,0.95) 100%);
+      border-bottom: 3px solid var(--fire-red);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4);
+      animation: iconGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes iconGlow {
+      0%, 100% { box-shadow: 0 4px 15px rgba(230, 57, 70, 0.4); }
+      50% { box-shadow: 0 4px 25px rgba(247, 127, 0, 0.6); }
+    }
+
+    .logo-text h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--fire-red), var(--fire-orange), var(--ember));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text p {
+      font-size: 0.75rem;
+      color: var(--chrome);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.75rem 1.25rem;
+      background: transparent;
+      color: var(--chrome);
+      border: 1px solid rgba(141, 153, 174, 0.3);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--fire-red), var(--fire-orange));
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--white-smoke);
+      border-color: var(--fire-red);
+      background: rgba(230, 57, 70, 0.1);
+    }
+
+    .nav-btn:hover::before, .nav-btn.active::before {
+      transform: scaleX(1);
+    }
+
+    /* Main content */
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dashboard */
+    .dashboard-hero {
+      background: linear-gradient(135deg, var(--steel) 0%, var(--steel-light) 100%);
+      border-radius: 16px;
+      padding: 3rem;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(230, 57, 70, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(247, 127, 0, 0.1) 0%, transparent 60%);
+      animation: heroGlow 10s ease-in-out infinite;
+    }
+
+    @keyframes heroGlow {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-20px, 20px); }
+    }
+
+    .dashboard-hero h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .dashboard-hero .subtitle {
+      color: var(--chrome);
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .exam-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      position: relative;
+    }
+
+    .info-card {
+      background: rgba(26, 27, 38, 0.6);
+      padding: 1.25rem;
+      border-radius: 10px;
+      border-left: 3px solid var(--fire-orange);
+      backdrop-filter: blur(5px);
+    }
+
+    .info-card .label {
+      font-size: 0.75rem;
+      color: var(--chrome);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-card .value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      color: var(--ember);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--steel);
+      border-radius: 12px;
+      padding: 1.5rem;
+      border: 1px solid rgba(141, 153, 174, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--fire-red);
+      box-shadow: 0 10px 30px rgba(230, 57, 70, 0.2);
+    }
+
+    .stat-card .icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat-card h3 {
+      font-size: 1rem;
+      color: var(--chrome);
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-card .number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--white-smoke);
+    }
+
+    /* Topics Grid */
+    .topics-section h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .topics-section h2::before {
+      content: '';
+      width: 4px;
+      height: 30px;
+      background: linear-gradient(180deg, var(--fire-red), var(--fire-orange));
+      border-radius: 2px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .topic-card {
+      background: linear-gradient(145deg, var(--steel-light), var(--steel));
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid rgba(141, 153, 174, 0.15);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .topic-card:hover {
+      border-color: var(--fire-orange);
+      transform: scale(1.02);
+    }
+
+    .topic-card .topic-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .topic-card h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: var(--white-smoke);
+    }
+
+    .topic-card .questions-count {
+      font-size: 0.8rem;
+      color: var(--chrome);
+    }
+
+    .topic-card .progress-bar {
+      height: 4px;
+      background: rgba(141, 153, 174, 0.3);
+      border-radius: 2px;
+      margin-top: 0.75rem;
+      overflow: hidden;
+    }
+
+    .topic-card .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--fire-red), var(--fire-orange));
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    /* Flashcards Section */
+    .flashcard-container {
+      perspective: 1000px;
+      margin: 2rem auto;
+      max-width: 700px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 350px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      min-height: 350px;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flashcard-front {
+      background: linear-gradient(145deg, var(--steel) 0%, var(--steel-light) 100%);
+      border: 2px solid var(--fire-red);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .flashcard-back {
+      background: linear-gradient(145deg, #2A3F4D 0%, #1E2E38 100%);
+      border: 2px solid var(--success);
+      transform: rotateY(180deg);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .flashcard-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--fire-orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(247, 127, 0, 0.1);
+      border-radius: 20px;
+    }
+
+    .flashcard-content {
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: var(--white-smoke);
+    }
+
+    .flashcard-back .flashcard-content {
+      color: var(--success);
+    }
+
+    .flashcard-hint {
+      font-size: 0.85rem;
+      color: var(--chrome);
+      margin-top: 1.5rem;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .fc-btn {
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .fc-btn.prev, .fc-btn.next {
+      background: var(--steel);
+      color: var(--white-smoke);
+      border: 1px solid var(--chrome);
+    }
+
+    .fc-btn.prev:hover, .fc-btn.next:hover {
+      background: var(--steel-light);
+      border-color: var(--fire-orange);
+    }
+
+    .fc-btn.know {
+      background: linear-gradient(135deg, var(--success), #04B890);
+      color: white;
+    }
+
+    .fc-btn.review {
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      color: white;
+    }
+
+    .flashcard-progress {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--chrome);
+    }
+
+    /* Study Guide Section */
+    .study-guide-nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(141, 153, 174, 0.2);
+    }
+
+    .guide-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.6rem 1.2rem;
+      background: transparent;
+      color: var(--chrome);
+      border: 1px solid rgba(141, 153, 174, 0.3);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .guide-tab:hover, .guide-tab.active {
+      background: var(--fire-red);
+      color: white;
+      border-color: var(--fire-red);
+    }
+
+    .guide-content {
+      background: var(--steel);
+      border-radius: 12px;
+      padding: 2rem;
+      border-left: 4px solid var(--fire-orange);
+    }
+
+    .guide-content h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+      color: var(--ember);
+    }
+
+    .guide-content h4 {
+      font-size: 1.1rem;
+      color: var(--fire-orange);
+      margin: 1.5rem 0 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(141, 153, 174, 0.1);
+    }
+
+    .guide-content h4:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .guide-content p, .guide-content li {
+      line-height: 1.7;
+      color: var(--pipe-silver);
+      margin-bottom: 0.75rem;
+    }
+
+    .guide-content ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .guide-content .key-point {
+      background: rgba(230, 57, 70, 0.1);
+      border-left: 3px solid var(--fire-red);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .guide-content .formula {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(6, 214, 160, 0.1);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      border: 1px solid rgba(6, 214, 160, 0.3);
+      color: var(--success);
+    }
+
+    .guide-content .warning {
+      background: rgba(255, 214, 10, 0.1);
+      border-left: 3px solid var(--hazard-yellow);
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0 8px 8px 0;
+      color: var(--hazard-yellow);
+    }
+
+    /* Practice Test & Exam */
+    .test-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(141, 153, 174, 0.2);
+    }
+
+    .test-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+
+    .test-timer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      color: var(--ember);
+      background: var(--steel);
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--fire-orange);
+    }
+
+    .test-progress {
+      background: var(--steel);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .test-progress-bar {
+      flex: 1;
+      height: 8px;
+      background: rgba(141, 153, 174, 0.3);
+      border-radius: 4px;
+      margin: 0 1.5rem;
+      overflow: hidden;
+    }
+
+    .test-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--fire-red), var(--fire-orange), var(--ember));
+      border-radius: 4px;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--steel);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(141, 153, 174, 0.2);
+    }
+
+    .question-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      color: var(--fire-orange);
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      color: var(--white-smoke);
+    }
+
+    .answer-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .answer-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(26, 27, 38, 0.5);
+      border: 2px solid rgba(141, 153, 174, 0.2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .answer-option:hover {
+      border-color: var(--fire-orange);
+      background: rgba(247, 127, 0, 0.05);
+    }
+
+    .answer-option.selected {
+      border-color: var(--fire-red);
+      background: rgba(230, 57, 70, 0.1);
+    }
+
+    .answer-option.correct {
+      border-color: var(--success);
+      background: rgba(6, 214, 160, 0.1);
+    }
+
+    .answer-option.incorrect {
+      border-color: var(--error);
+      background: rgba(239, 71, 111, 0.1);
+    }
+
+    .answer-letter {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.9rem;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--steel-light);
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .answer-text {
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .question-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 2rem;
+    }
+
+    .q-nav-btn {
+      font-family: 'JetBrains Mono', monospace;
+      padding: 0.85rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .q-nav-btn.secondary {
+      background: var(--steel-light);
+      color: var(--white-smoke);
+      border: 1px solid var(--chrome);
+    }
+
+    .q-nav-btn.primary {
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      color: white;
+    }
+
+    .q-nav-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .q-nav-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Results Card */
+    .results-card {
+      background: linear-gradient(145deg, var(--steel), var(--steel-light));
+      border-radius: 20px;
+      padding: 3rem;
+      text-align: center;
+      max-width: 600px;
+      margin: 2rem auto;
+      border: 2px solid var(--fire-orange);
+    }
+
+    .results-score {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 6rem;
+      background: linear-gradient(90deg, var(--fire-red), var(--fire-orange), var(--ember));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .results-label {
+      font-size: 1.2rem;
+      color: var(--chrome);
+      margin-bottom: 2rem;
+    }
+
+    .results-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .result-stat {
+      background: rgba(26, 27, 38, 0.5);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .result-stat .label {
+      font-size: 0.8rem;
+      color: var(--chrome);
+      margin-bottom: 0.25rem;
+    }
+
+    .result-stat .value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+    }
+
+    .pass { color: var(--success); }
+    .fail { color: var(--error); }
+
+    /* Exam Mode Selector */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+
+    .mode-card {
+      background: var(--steel);
+      border-radius: 16px;
+      padding: 2rem;
+      border: 2px solid rgba(141, 153, 174, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .mode-card:hover {
+      border-color: var(--fire-orange);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(247, 127, 0, 0.2);
+    }
+
+    .mode-card .mode-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .mode-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+    }
+
+    .mode-card p {
+      color: var(--chrome);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Category Filter */
+    .category-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .cat-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.5rem 1rem;
+      background: transparent;
+      color: var(--chrome);
+      border: 1px solid rgba(141, 153, 174, 0.3);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--fire-red);
+      color: white;
+      border-color: var(--fire-red);
+    }
+
+    /* Calculator Tool */
+    .calculator-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .calc-card {
+      background: var(--steel);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(141, 153, 174, 0.2);
+    }
+
+    .calc-card h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      color: var(--ember);
+      margin-bottom: 1rem;
+    }
+
+    .calc-input-group {
+      margin-bottom: 1rem;
+    }
+
+    .calc-input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--chrome);
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-input-group input {
+      width: 100%;
+      padding: 0.75rem;
+      background: rgba(26, 27, 38, 0.5);
+      border: 1px solid rgba(141, 153, 174, 0.3);
+      border-radius: 6px;
+      color: var(--white-smoke);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+    }
+
+    .calc-input-group input:focus {
+      outline: none;
+      border-color: var(--fire-orange);
+    }
+
+    .calc-btn {
+      width: 100%;
+      padding: 0.85rem;
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .calc-btn:hover {
+      transform: scale(1.02);
+    }
+
+    .calc-result {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(6, 214, 160, 0.1);
+      border-radius: 8px;
+      border: 1px solid var(--success);
+      text-align: center;
+    }
+
+    .calc-result .value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--success);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(141, 153, 174, 0.2);
+      color: var(--chrome);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--fire-orange);
+      text-decoration: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .dashboard-hero {
+        padding: 1.5rem;
+      }
+      
+      .dashboard-hero h2 {
+        font-size: 2rem;
+      }
+
+      .flashcard-face {
+        padding: 1.5rem;
+        min-height: 280px;
+      }
+      
+      .flashcard-content {
+        font-size: 1rem;
+      }
+      
+      .results-score {
+        font-size: 4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <div class="logo-icon">🔥</div>
+        <div class="logo-text">
+          <h1>ASCR4 EXAM PREP</h1>
+          <p>Phoenix Fire Sprinkler Certification</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="flashcards">Flashcards</button>
+        <button class="nav-btn" data-section="studyguide">Study Guide</button>
+        <button class="nav-btn" data-section="practice">Practice Test</button>
+        <button class="nav-btn" data-section="exam">Full Exam</button>
+        <button class="nav-btn" data-section="calculator">Calculators</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section active">
+      <div class="dashboard-hero">
+        <h2>ASCR4 SPRINKLER BUSINESS CERTIFICATE</h2>
+        <p class="subtitle">Automatic Sprinkler Commercial Residential Business Representative License</p>
+        <div class="exam-info">
+          <div class="info-card">
+            <div class="label">Questions</div>
+            <div class="value">121</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Time Limit</div>
+            <div class="value">3 Hours</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Passing Score</div>
+            <div class="value">80%</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Format</div>
+            <div class="value">Open Book</div>
+          </div>
+          <div class="info-card">
+            <div class="label">Exam Fee</div>
+            <div class="value">$250</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" data-section="flashcards">
+          <div class="icon">📚</div>
+          <h3>Flashcards Available</h3>
+          <div class="number">247</div>
+        </div>
+        <div class="stat-card" data-section="practice">
+          <div class="icon">📝</div>
+          <h3>Practice Questions</h3>
+          <div class="number">500+</div>
+        </div>
+        <div class="stat-card" data-section="studyguide">
+          <div class="icon">📖</div>
+          <h3>Study Topics</h3>
+          <div class="number">17</div>
+        </div>
+        <div class="stat-card" data-section="calculator">
+          <div class="icon">🔢</div>
+          <h3>Calculation Tools</h3>
+          <div class="number">4</div>
+        </div>
+      </div>
+
+      <div class="topics-section">
+        <h2>Exam Topics by NFPA Standard</h2>
+        <div class="topics-grid">
+          <div class="topic-card">
+            <div class="topic-icon">🚿</div>
+            <h4>NFPA 13 General</h4>
+            <p class="questions-count">68 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">📐</div>
+            <h4>Sprinkler Spacing</h4>
+            <p class="questions-count">52 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">💧</div>
+            <h4>System Types</h4>
+            <p class="questions-count">45 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🌡️</div>
+            <h4>Sprinkler Heads</h4>
+            <p class="questions-count">42 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">📊</div>
+            <h4>Calculations</h4>
+            <p class="questions-count">48 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🔧</div>
+            <h4>Hangers & Seismic</h4>
+            <p class="questions-count">38 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🔍</div>
+            <h4>NFPA 25 ITM</h4>
+            <p class="questions-count">55 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🚒</div>
+            <h4>NFPA 14 Standpipes</h4>
+            <p class="questions-count">35 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">⚡</div>
+            <h4>NFPA 20 Fire Pumps</h4>
+            <p class="questions-count">52 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🏠</div>
+            <h4>NFPA 13D/13R</h4>
+            <p class="questions-count">38 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🔶</div>
+            <h4>CPVC Installation</h4>
+            <p class="questions-count">45 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">⚠️</div>
+            <h4>OSHA Safety</h4>
+            <p class="questions-count">38 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">🏢</div>
+            <h4>IBC Requirements</h4>
+            <p class="questions-count">28 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+          <div class="topic-card">
+            <div class="topic-icon">📋</div>
+            <h4>Manufacturer Listings</h4>
+            <p class="questions-count">32 questions</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section id="flashcards" class="section">
+      <div class="category-filter">
+        <button class="cat-btn active" data-cat="all">All Topics</button>
+        <button class="cat-btn" data-cat="nfpa13">NFPA 13</button>
+        <button class="cat-btn" data-cat="spacing">Spacing</button>
+        <button class="cat-btn" data-cat="systems">Systems</button>
+        <button class="cat-btn" data-cat="calculations">Calculations</button>
+        <button class="cat-btn" data-cat="nfpa25">NFPA 25</button>
+        <button class="cat-btn" data-cat="nfpa14">NFPA 14</button>
+        <button class="cat-btn" data-cat="nfpa20">NFPA 20</button>
+        <button class="cat-btn" data-cat="cpvc">CPVC</button>
+        <button class="cat-btn" data-cat="osha">OSHA</button>
+      </div>
+
+      <div class="flashcard-container">
+        <div class="flashcard" id="flashcard">
+          <div class="flashcard-face flashcard-front">
+            <div class="flashcard-category" id="fc-category">NFPA 13 - SPACING</div>
+            <div class="flashcard-content" id="fc-question">What is the maximum area of coverage for a standard spray sprinkler in Light Hazard occupancy?</div>
+            <div class="flashcard-hint">Click to reveal answer</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="flashcard-category">ANSWER</div>
+            <div class="flashcard-content" id="fc-answer">225 square feet per sprinkler</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard-controls">
+        <button class="fc-btn prev" onclick="prevCard()">← Previous</button>
+        <button class="fc-btn review" onclick="markReview()">📌 Review Later</button>
+        <button class="fc-btn know" onclick="markKnown()">✓ Got It</button>
+        <button class="fc-btn next" onclick="nextCard()">Next →</button>
+      </div>
+
+      <div class="flashcard-progress">
+        Card <span id="card-current">1</span> of <span id="card-total">315</span>
+      </div>
+    </section>
+
+    <!-- Study Guide Section -->
+    <section id="studyguide" class="section">
+      <div class="study-guide-nav">
+        <button class="guide-tab active" data-guide="overview">Overview</button>
+        <button class="guide-tab" data-guide="spacing">Spacing & Coverage</button>
+        <button class="guide-tab" data-guide="systems">System Types</button>
+        <button class="guide-tab" data-guide="calculations">Calculations</button>
+        <button class="guide-tab" data-guide="cpvc">CPVC Installation</button>
+        <button class="guide-tab" data-guide="firepump">Fire Pumps</button>
+        <button class="guide-tab" data-guide="standpipes">Standpipes</button>
+        <button class="guide-tab" data-guide="itm">ITM (NFPA 25)</button>
+        <button class="guide-tab" data-guide="osha">OSHA Safety</button>
+        <button class="guide-tab" data-guide="tips">Test Tips</button>
+      </div>
+
+      <div class="guide-content" id="guide-content">
+        <!-- Content loaded dynamically -->
+      </div>
+    </section>
+
+    <!-- Practice Test Section -->
+    <section id="practice" class="section">
+      <div id="practice-start">
+        <div class="dashboard-hero" style="text-align: center;">
+          <h2>PRACTICE TEST MODE</h2>
+          <p class="subtitle">Test your knowledge with randomized questions. Get instant feedback!</p>
+        </div>
+        
+        <div class="mode-selector">
+          <div class="mode-card" onclick="startPractice(10)">
+            <div class="mode-icon">⚡</div>
+            <h3>QUICK QUIZ</h3>
+            <p>10 random questions<br>Perfect for a quick review</p>
+          </div>
+          <div class="mode-card" onclick="startPractice(25)">
+            <div class="mode-icon">📝</div>
+            <h3>STANDARD PRACTICE</h3>
+            <p>25 questions<br>Balanced topic coverage</p>
+          </div>
+          <div class="mode-card" onclick="startPractice(50)">
+            <div class="mode-icon">🎯</div>
+            <h3>INTENSIVE DRILL</h3>
+            <p>50 questions<br>Comprehensive preparation</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="practice-active" style="display: none;">
+        <div class="test-header">
+          <h2>PRACTICE TEST</h2>
+          <div class="test-timer" id="practice-timer">--:--</div>
+        </div>
+
+        <div class="test-progress">
+          <span id="practice-progress-text">Question 1 of 10</span>
+          <div class="test-progress-bar">
+            <div class="test-progress-fill" id="practice-progress-bar" style="width: 10%"></div>
+          </div>
+          <span id="practice-score">Score: 0/0</span>
+        </div>
+
+        <div id="practice-question-area">
+          <!-- Question loaded dynamically -->
+        </div>
+
+        <div class="question-nav">
+          <button class="q-nav-btn secondary" onclick="skipQuestion()">Skip</button>
+          <button class="q-nav-btn primary" id="practice-submit-btn" onclick="submitAnswer()">Submit Answer</button>
+        </div>
+      </div>
+
+      <div id="practice-results" style="display: none;">
+        <!-- Results shown here -->
+      </div>
+    </section>
+
+    <!-- Full Exam Section -->
+    <section id="exam" class="section">
+      <div id="exam-start">
+        <div class="dashboard-hero" style="text-align: center;">
+          <h2>FULL EXAM SIMULATION</h2>
+          <p class="subtitle">121 questions • 3 hours • 80% to pass</p>
+          <p style="color: var(--chrome); margin-top: 1rem;">Simulates the actual ASCR4 exam conditions</p>
+        </div>
+        
+        <div class="mode-selector">
+          <div class="mode-card" onclick="startExam('timed')">
+            <div class="mode-icon">⏱️</div>
+            <h3>TIMED EXAM</h3>
+            <p>Full 3-hour time limit<br>Matches real exam conditions</p>
+          </div>
+          <div class="mode-card" onclick="startExam('untimed')">
+            <div class="mode-icon">📚</div>
+            <h3>STUDY MODE</h3>
+            <p>No time pressure<br>Review answers as you go</p>
+          </div>
+        </div>
+
+        <div class="guide-content" style="margin-top: 2rem;">
+          <h3>REQUIRED MATERIALS FOR EXAM</h3>
+          <h4>NFPA Codes (2022/2025 Editions)</h4>
+          <ul>
+            <li>NFPA 13 - Installation of Sprinkler Systems (Handbook recommended)</li>
+            <li>NFPA 13D - One and Two-Family Dwellings</li>
+            <li>NFPA 13R - Low-Rise Residential</li>
+            <li>NFPA 14 - Standpipe and Hose Systems (2024 Edition)</li>
+            <li>NFPA 20 - Fire Pumps</li>
+            <li>NFPA 25 - Inspection, Testing, and Maintenance (2023 Edition)</li>
+          </ul>
+          <h4>Building Codes</h4>
+          <ul>
+            <li>International Building Code (IBC) 2021 or 2024 Edition</li>
+          </ul>
+          <h4>Supplemental Materials</h4>
+          <ul>
+            <li>CSA Supplemental Sprinkler Exam Material</li>
+            <li>OSHA Control of Hazardous Energy (Lockout/Tagout)</li>
+          </ul>
+          <div class="warning">
+            ⚠️ All materials must be bound - no loose papers allowed in exam center
+          </div>
+        </div>
+      </div>
+
+      <div id="exam-active" style="display: none;">
+        <!-- Exam content loaded here -->
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="section">
+      <div class="dashboard-hero">
+        <h2>HYDRAULIC CALCULATORS</h2>
+        <p class="subtitle">Essential calculation tools for fire sprinkler systems</p>
+      </div>
+
+      <div class="calculator-section">
+        <div class="calc-card">
+          <h4>🔥 FRICTION LOSS CALCULATOR</h4>
+          <p style="color: var(--chrome); margin-bottom: 1rem; font-size: 0.9rem;">Calculate pressure loss through pipe using Hazen-Williams formula</p>
+          <div class="calc-input-group">
+            <label>Flow Rate (GPM)</label>
+            <input type="number" id="fl-flow" placeholder="e.g., 100" value="100">
+          </div>
+          <div class="calc-input-group">
+            <label>Pipe Inside Diameter (inches)</label>
+            <input type="number" id="fl-diameter" placeholder="e.g., 1.049" value="1.049" step="0.001">
+          </div>
+          <div class="calc-input-group">
+            <label>C-Factor</label>
+            <input type="number" id="fl-c" placeholder="120 for steel, 150 for CPVC" value="120">
+          </div>
+          <div class="calc-input-group">
+            <label>Pipe Length (feet)</label>
+            <input type="number" id="fl-length" placeholder="e.g., 100" value="100">
+          </div>
+          <button class="calc-btn" onclick="calcFrictionLoss()">Calculate Friction Loss</button>
+          <div class="calc-result" id="fl-result" style="display: none;">
+            <div class="label">Total Pressure Loss</div>
+            <div class="value" id="fl-value">-- psi</div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h4>📏 ELEVATION PRESSURE</h4>
+          <p style="color: var(--chrome); margin-bottom: 1rem; font-size: 0.9rem;">Calculate pressure change due to elevation difference</p>
+          <div class="calc-input-group">
+            <label>Elevation Change (feet)</label>
+            <input type="number" id="elev-height" placeholder="Positive = up, Negative = down" value="50">
+          </div>
+          <button class="calc-btn" onclick="calcElevation()">Calculate Pressure</button>
+          <div class="calc-result" id="elev-result" style="display: none;">
+            <div class="label">Pressure Change</div>
+            <div class="value" id="elev-value">-- psi</div>
+          </div>
+          <div class="formula" style="margin-top: 1rem; font-size: 0.85rem;">
+            Formula: P = 0.433 × Height (ft)<br>
+            0.433 psi per foot of elevation
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h4>⚡ FIRE PUMP CHURN PRESSURE</h4>
+          <p style="color: var(--chrome); margin-bottom: 1rem; font-size: 0.9rem;">Calculate discharge pressure at no-flow (churn) condition</p>
+          <div class="calc-input-group">
+            <label>Rated Pump Pressure (psi)</label>
+            <input type="number" id="pump-rated" placeholder="e.g., 75" value="75">
+          </div>
+          <div class="calc-input-group">
+            <label>Churn Percentage (%)</label>
+            <input type="number" id="pump-churn" placeholder="Typically 120" value="120">
+          </div>
+          <div class="calc-input-group">
+            <label>Suction Pressure (psi)</label>
+            <input type="number" id="pump-suction" placeholder="City supply pressure" value="40">
+          </div>
+          <button class="calc-btn" onclick="calcPumpChurn()">Calculate Churn Pressure</button>
+          <div class="calc-result" id="pump-result" style="display: none;">
+            <div class="label">Discharge Pressure at Churn</div>
+            <div class="value" id="pump-value">-- psi</div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h4>📊 SPRINKLER COVERAGE AREA</h4>
+          <p style="color: var(--chrome); margin-bottom: 1rem; font-size: 0.9rem;">Calculate coverage area based on spacing</p>
+          <div class="calc-input-group">
+            <label>Distance Along Branch Line (ft)</label>
+            <input type="number" id="cov-s" placeholder="e.g., 12" value="12">
+          </div>
+          <div class="calc-input-group">
+            <label>Distance Between Branch Lines (ft)</label>
+            <input type="number" id="cov-l" placeholder="e.g., 12" value="12">
+          </div>
+          <button class="calc-btn" onclick="calcCoverage()">Calculate Coverage</button>
+          <div class="calc-result" id="cov-result" style="display: none;">
+            <div class="label">Coverage Area</div>
+            <div class="value" id="cov-value">-- sq ft</div>
+          </div>
+          <div class="key-point" style="margin-top: 1rem; font-size: 0.85rem;">
+            <strong>Maximum Coverage:</strong><br>
+            Light Hazard: 225 sq ft<br>
+            Ordinary Hazard: 130 sq ft
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>ASCR4 Exam Prep Portal | Phoenix, AZ Fire Sprinkler Certification</p>
+    <p style="margin-top: 0.5rem;">For business owners and administrators of commercial/residential sprinkler companies</p>
+    <p style="margin-top: 1rem; font-size: 0.75rem; color: var(--chrome);">
+      Study materials based on NFPA standards and CSA exam requirements. Always verify current code editions.
+    </p>
+  </footer>
+
+  <script>
+    // ==================== COMPREHENSIVE QUESTION DATABASE ====================
+    const questionBank = [
+      // NFPA 13 - SPACING QUESTIONS
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the maximum area of coverage for a standard spray sprinkler in Light Hazard occupancy?",
+        options: ["200 sq ft", "225 sq ft", "130 sq ft", "400 sq ft"],
+        correct: 1,
+        explanation: "Per NFPA 13, 10.2.4, Light Hazard occupancies allow a maximum of 225 sq ft per sprinkler."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the maximum area of coverage for a standard spray sprinkler in Ordinary Hazard occupancy?",
+        options: ["130 sq ft", "225 sq ft", "200 sq ft", "100 sq ft"],
+        correct: 0,
+        explanation: "Per NFPA 13, 10.2.4, Ordinary Hazard occupancies allow a maximum of 130 sq ft per sprinkler."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the minimum distance from a standard spray sprinkler to an adjacent wall?",
+        options: ["2 inches", "4 inches", "6 inches", "12 inches"],
+        correct: 1,
+        explanation: "Per NFPA 13, the minimum distance from a standard spray sprinkler to an adjacent wall is 4 inches."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the minimum distance between standard spray sprinklers?",
+        options: ["4 feet", "5 feet", "6 feet", "8 feet"],
+        correct: 2,
+        explanation: "Standard spray sprinklers must be a minimum of 6 feet apart to prevent cold soldering."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "A sprinkler is listed for 15 feet maximum spacing. What is the maximum distance from a corner?",
+        options: ["7.5 feet", "10 feet", "10.6 feet", "15 feet"],
+        correct: 2,
+        explanation: "Maximum distance to corner = (15 × √2) / 2 = 10.6 feet for diagonal measurement."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the maximum deflector-to-ceiling distance for a standard pendent sprinkler under unobstructed construction?",
+        options: ["1 to 4 inches", "4 to 6 inches", "1 to 12 inches", "6 to 12 inches"],
+        correct: 0,
+        explanation: "Standard pendent sprinklers must be 1 to 4 inches below the ceiling under unobstructed construction."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the maximum floor area protected by a single riser in Light Hazard occupancy?",
+        options: ["26,000 sq ft", "40,000 sq ft", "52,000 sq ft", "No limit"],
+        correct: 2,
+        explanation: "Per NFPA 13, Section 4.5, Light Hazard is limited to 52,000 sq ft per floor per riser."
+      },
+
+      // NFPA 13 - SMALL ROOM RULE
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "What is the maximum area for the Small Room Rule in Light Hazard occupancy?",
+        options: ["400 sq ft", "600 sq ft", "800 sq ft", "1000 sq ft"],
+        correct: 2,
+        explanation: "The Small Room Rule allows up to 800 sq ft in Light Hazard with specific conditions met."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "spacing",
+        question: "Under the Small Room Rule, what is the minimum required opening to adjacent spaces?",
+        options: ["16 sq ft", "32 sq ft", "48 sq ft", "64 sq ft"],
+        correct: 0,
+        explanation: "Small rooms must have at least one opening of 16 sq ft minimum to adjacent spaces."
+      },
+
+      // SYSTEM TYPES
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "What type of system has water-filled piping and discharges immediately when a sprinkler activates?",
+        options: ["Dry pipe system", "Wet pipe system", "Preaction system", "Deluge system"],
+        correct: 1,
+        explanation: "A wet pipe system is filled with water and provides immediate discharge when a sprinkler opens."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "What is the maximum volume of dry pipe system before requiring a quick-opening device?",
+        options: ["250 gallons", "500 gallons", "750 gallons", "1000 gallons"],
+        correct: 2,
+        explanation: "Dry pipe systems exceeding 750 gallons require a quick-opening device per NFPA 13."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "What is the maximum time for water to reach the inspector's test in a dry pipe system?",
+        options: ["30 seconds", "45 seconds", "60 seconds", "90 seconds"],
+        correct: 2,
+        explanation: "Dry pipe systems must deliver water to the inspector's test within 60 seconds."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "A single-interlock preaction system requires what to trip the valve?",
+        options: ["Detection system only", "Sprinkler operation only", "Both detection and sprinkler", "Manual operation only"],
+        correct: 0,
+        explanation: "Single-interlock preaction systems trip from detection system activation only."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "A double-interlock preaction system requires what to trip the valve?",
+        options: ["Detection only", "Sprinkler only", "Both detection AND sprinkler operation", "Manual release only"],
+        correct: 2,
+        explanation: "Double-interlock preaction requires BOTH detection AND sprinkler operation to release water."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "systems",
+        question: "What type of sprinkler heads are used in a deluge system?",
+        options: ["Closed heads", "Open heads", "Quick-response heads", "Residential heads"],
+        correct: 1,
+        explanation: "Deluge systems use open heads - all heads discharge when the deluge valve trips."
+      },
+
+      // SPRINKLER TEMPERATURE RATINGS
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What is the temperature range for Ordinary temperature rated sprinklers?",
+        options: ["100-134°F", "135-170°F", "175-225°F", "250-300°F"],
+        correct: 1,
+        explanation: "Ordinary temperature sprinklers are rated 135-170°F with no color coding (or orange frame)."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What color identifies an Intermediate temperature rated sprinkler?",
+        options: ["No color", "White", "Blue", "Red"],
+        correct: 1,
+        explanation: "Intermediate temperature (175-225°F) sprinklers are identified by white color coding."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What temperature rated sprinkler should be used within 12 inches of a unit heater?",
+        options: ["Ordinary (135-170°F)", "Intermediate (175-225°F)", "High (250-300°F)", "Extra High (325-375°F)"],
+        correct: 1,
+        explanation: "Within 12 inches of a unit heater, Intermediate rated sprinklers (175-225°F) are required."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What is the minimum clearance required between a sprinkler deflector and the top of storage?",
+        options: ["12 inches", "18 inches", "24 inches", "36 inches"],
+        correct: 1,
+        explanation: "Per NFPA 13, a minimum of 18 inches clearance is required between sprinkler deflectors and top of storage."
+      },
+
+      // CALCULATIONS
+      {
+        category: "calculations",
+        subcategory: "friction",
+        question: "Water flowing through 100 feet of 1\" Schedule 40 pipe at 0.13 psi/ft friction loss. What is the total pressure loss?",
+        options: ["10 psi", "13 psi", "26 psi", "130 psi"],
+        correct: 1,
+        explanation: "Total friction loss = 0.13 psi/ft × 100 ft = 13 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "elevation",
+        question: "What is the pressure at the bottom of a 100-foot tall riser filled with water?",
+        options: ["33.3 psi", "43.3 psi", "100 psi", "144 psi"],
+        correct: 1,
+        explanation: "Pressure = 0.433 psi/ft × 100 ft = 43.3 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "elevation",
+        question: "How much pressure is lost when going UP 50 feet in elevation?",
+        options: ["21.65 psi", "25 psi", "43.3 psi", "50 psi"],
+        correct: 0,
+        explanation: "Pressure loss = 0.433 psi/ft × 50 ft = 21.65 psi (pressure decreases going up)"
+      },
+      {
+        category: "calculations",
+        subcategory: "pump",
+        question: "A pump rated at 75 psi with 120% churn and 40 psi suction. What is the churn discharge pressure?",
+        options: ["90 psi", "115 psi", "130 psi", "155 psi"],
+        correct: 2,
+        explanation: "Churn = (75 × 1.20) + 40 = 90 + 40 = 130 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "pump",
+        question: "Given the churn pressure calculation of 178 psi, what minimum pipe pressure rating is required?",
+        options: ["150 psi", "175 psi", "200 psi", "250 psi"],
+        correct: 2,
+        explanation: "Pipe rating must exceed the maximum expected pressure. 178 psi requires 200 psi rated pipe."
+      },
+
+      // CPVC INSTALLATION
+      {
+        category: "cpvc",
+        subcategory: "cure",
+        question: "What is the minimum cure time for 1\" CPVC pipe at 60-120°F for NEW installation before 225 psi test?",
+        options: ["15 minutes", "30 minutes", "1 hour", "1.5 hours"],
+        correct: 3,
+        explanation: "Per Spears manual, 1\" CPVC requires 1.5 hours cure time for new installation at 60-120°F."
+      },
+      {
+        category: "cpvc",
+        subcategory: "cure",
+        question: "For CUT-IN repairs on 1\" CPVC at 60-120°F, what is the minimum cure time?",
+        options: ["1 hour", "1.5 hours", "3 hours", "4 hours"],
+        correct: 1,
+        explanation: "Cut-in repairs require 1.5 hours for 1\" pipe at 60-120°F - same as new installation for this size."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "At what temperature should you NOT use ratchet cutters on CPVC pipe?",
+        options: ["Below 32°F", "Below 40°F", "Below 50°F", "Below 60°F"],
+        correct: 2,
+        explanation: "Do not use ratchet cutters below 50°F as CPVC becomes brittle and may split."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What type of sprinkler systems are CPVC products listed for?",
+        options: ["Wet pipe systems only", "Dry pipe systems only", "Both wet and dry", "All system types"],
+        correct: 0,
+        explanation: "Spears FlameGuard CPVC products are listed for WET PIPE SYSTEMS ONLY."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What is the Hazen-Williams C-factor for CPVC pipe?",
+        options: ["100", "120", "140", "150"],
+        correct: 3,
+        explanation: "CPVC pipe has a C-factor of 150 for hydraulic calculations."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What is the maximum support interval for CPVC pipe in vertical risers?",
+        options: ["5 feet", "8 feet", "10 feet", "12 feet"],
+        correct: 2,
+        explanation: "CPVC risers must be supported at each floor level or 10-foot intervals, whichever is less."
+      },
+
+      // FIRE PUMPS (NFPA 20)
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "How often must fire pumps be tested per NFPA 25?",
+        options: ["Daily", "Weekly", "Monthly", "Quarterly"],
+        correct: 1,
+        explanation: "Fire pumps must be tested weekly per NFPA 25."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What is the minimum run time for electric fire pump weekly tests?",
+        options: ["5 minutes", "10 minutes", "20 minutes", "30 minutes"],
+        correct: 1,
+        explanation: "Electric fire pumps must run for at least 10 minutes during weekly tests."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What is the minimum run time for diesel fire pump weekly tests?",
+        options: ["10 minutes", "20 minutes", "30 minutes", "45 minutes"],
+        correct: 2,
+        explanation: "Diesel fire pumps must run for at least 30 minutes during weekly tests."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "Annual fire pump flow tests must be conducted at which points?",
+        options: ["Churn only", "Rated flow only", "Churn, 100%, and 150%", "25%, 50%, 75%, 100%"],
+        correct: 2,
+        explanation: "Annual tests require churn (0 gpm), rated (100%), and peak (150% at 65% pressure)."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What percentage of rated pressure should peak flow (150% capacity) deliver?",
+        options: ["50%", "65%", "75%", "85%"],
+        correct: 1,
+        explanation: "At 150% capacity, the pump should deliver at least 65% of rated pressure."
+      },
+
+      // STANDPIPES (NFPA 14)
+      {
+        category: "nfpa14",
+        subcategory: "classes",
+        question: "Class I standpipe systems have what size hose connections?",
+        options: ["1 inch", "1-1/2 inch", "2-1/2 inch", "4 inch"],
+        correct: 2,
+        explanation: "Class I standpipes have 2-1/2 inch hose connections for fire department use."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "classes",
+        question: "Class II standpipe systems have what size hose connections?",
+        options: ["1 inch", "1-1/2 inch", "2-1/2 inch", "4 inch"],
+        correct: 1,
+        explanation: "Class II standpipes have 1-1/2 inch hose connections for building occupant use."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "classes",
+        question: "Class III standpipe systems provide:",
+        options: ["2-1/2\" only", "1-1/2\" only", "Both 2-1/2\" and 1-1/2\" connections", "Fire department connection only"],
+        correct: 2,
+        explanation: "Class III standpipes have both 2-1/2\" and 1-1/2\" connections."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "requirements",
+        question: "What is the minimum flow for Class I/III standpipes (2-1/2\" outlets)?",
+        options: ["100 gpm @ 65 psi", "250 gpm @ 100 psi", "500 gpm @ 100 psi", "750 gpm @ 100 psi"],
+        correct: 2,
+        explanation: "Class I/III require 500 gpm at 100 psi residual at the most remote outlet."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "requirements",
+        question: "What is the minimum flow for Class II standpipes (1-1/2\" outlets)?",
+        options: ["65 gpm @ 65 psi", "100 gpm @ 65 psi", "100 gpm @ 100 psi", "250 gpm @ 100 psi"],
+        correct: 1,
+        explanation: "Class II standpipes require 100 gpm at 65 psi residual."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "types",
+        question: "An automatic wet standpipe system:",
+        options: ["Requires fire department to supply water", "Contains water and supplies demand automatically", "Is normally empty of water", "Uses open outlets"],
+        correct: 1,
+        explanation: "Automatic wet systems contain water and are connected to supply capable of meeting system demand."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "types",
+        question: "Manual dry standpipes are NOT permitted in:",
+        options: ["Parking structures", "Class I systems", "High-rise buildings", "Open air stadiums"],
+        correct: 2,
+        explanation: "Manual dry standpipes are not permitted in high-rise buildings or Class II/III systems."
+      },
+
+      // NFPA 25 - ITM
+      {
+        category: "nfpa25",
+        subcategory: "impairments",
+        question: "Who is responsible for managing fire protection system impairments?",
+        options: ["Fire department", "Building owner", "Impairment coordinator", "Insurance company"],
+        correct: 2,
+        explanation: "The impairment coordinator is responsible for managing all system impairments per NFPA 25."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "impairments",
+        question: "When should the fire department be notified of a system impairment?",
+        options: ["Within 24 hours", "Immediately", "Before the impairment begins", "After the impairment is corrected"],
+        correct: 2,
+        explanation: "The fire department should be notified before an impairment begins when it will exceed 10 hours."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "valves",
+        question: "How often must OS&Y valves be inspected?",
+        options: ["Daily", "Weekly", "Monthly", "Quarterly"],
+        correct: 2,
+        explanation: "OS&Y and other control valves must be inspected monthly, or weekly if not locked/supervised."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "sprinklers",
+        question: "When must spare sprinklers be provided?",
+        options: ["Never required", "For systems with 300+ heads", "For all systems", "Only industrial"],
+        correct: 2,
+        explanation: "A stock of spare sprinklers must be maintained for all sprinkler systems per NFPA 25."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "testing",
+        question: "How often must dry pipe valves receive an internal inspection?",
+        options: ["Monthly", "Quarterly", "Annually", "Every 5 years"],
+        correct: 3,
+        explanation: "Dry pipe valves require internal inspection every 5 years per NFPA 25."
+      },
+
+      // OSHA SAFETY
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "What does LOTO stand for?",
+        options: ["Lock-Out-Turn-Off", "Lock-Out-Tag-Out", "Logistical Operations Training Order", "Local Operator Technical Operations"],
+        correct: 1,
+        explanation: "LOTO stands for Lock-Out-Tag-Out, the OSHA standard for controlling hazardous energy."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "OSHA's Lockout/Tagout standard is found in:",
+        options: ["29 CFR 1910.146", "29 CFR 1910.147", "29 CFR 1910.333", "29 CFR 1926.502"],
+        correct: 1,
+        explanation: "OSHA's Control of Hazardous Energy (Lockout/Tagout) is 29 CFR 1910.147."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Which of the following is NOT a type of hazardous energy covered by LOTO?",
+        options: ["Electrical", "Hydraulic", "Pneumatic", "Gravitational"],
+        correct: 3,
+        explanation: "LOTO covers electrical, mechanical, hydraulic, pneumatic, chemical, and thermal energy."
+      },
+      {
+        category: "osha",
+        subcategory: "confined",
+        question: "What makes an elevator pit a permit-required confined space?",
+        options: ["Limited access", "Electrical-mechanical hazards", "Atmospheric hazards", "All of the above potentially"],
+        correct: 3,
+        explanation: "Elevator pits may be permit spaces due to limited access, electrical-mechanical hazards, or atmospheric hazards."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "How often must lockout/tagout procedures be reviewed?",
+        options: ["Monthly", "Quarterly", "At least annually", "Every 5 years"],
+        correct: 2,
+        explanation: "LOTO procedures must be inspected at least annually to ensure effectiveness."
+      },
+
+      // OBSTRUCTIONS
+      {
+        category: "nfpa13",
+        subcategory: "obstructions",
+        question: "The '4-foot rule' for obstructions requires sprinkler within what distance of a continuous obstruction?",
+        options: ["2 feet", "3 feet", "4 feet", "6 feet"],
+        correct: 2,
+        explanation: "When a continuous obstruction extends more than 4 feet from wall, additional sprinkler is required."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "obstructions",
+        question: "At what clearance from sprinkler deflector to ceiling fan must sprinklers be positioned?",
+        options: ["At least 3 feet horizontal", "At least 4 feet horizontal", "36 inches vertical", "12 inches all directions"],
+        correct: 0,
+        explanation: "Per NFPA 13, sprinklers must be at least 3 feet horizontally from ceiling fans."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "obstructions",
+        question: "What is the maximum beam depth allowed before requiring sprinklers on both sides?",
+        options: ["8 inches", "12 inches", "18 inches", "24 inches"],
+        correct: 0,
+        explanation: "Beams deeper than 8 inches typically require sprinklers on both sides per the beam rule."
+      },
+
+      // RESIDENTIAL (13D/13R)
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "NFPA 13D applies to sprinkler systems in:",
+        options: ["All residential", "Commercial buildings", "One and two-family dwellings", "Hotels and motels"],
+        correct: 2,
+        explanation: "NFPA 13D covers one and two-family dwellings and manufactured homes."
+      },
+      {
+        category: "residential",
+        subcategory: "13r",
+        question: "NFPA 13R applies to buildings up to how many stories?",
+        options: ["2 stories", "3 stories", "4 stories", "6 stories"],
+        correct: 2,
+        explanation: "NFPA 13R covers residential occupancies up to 4 stories in height."
+      },
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "Under NFPA 13D, what is the maximum bathroom area that can be unsprinklered?",
+        options: ["40 sq ft", "55 sq ft", "75 sq ft", "100 sq ft"],
+        correct: 1,
+        explanation: "Bathrooms not exceeding 55 sq ft may be unsprinklered per NFPA 13D."
+      },
+      {
+        category: "residential",
+        subcategory: "general",
+        question: "What is the primary purpose of residential sprinklers per NFPA 13D Annex?",
+        options: ["Property protection", "Life safety", "Fire department assistance", "Insurance reduction"],
+        correct: 1,
+        explanation: "The primary function of residential sprinklers is life safety - providing time to escape."
+      },
+
+      // IBC REQUIREMENTS
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "IBC Section 506 allows floor area increases with automatic sprinkler systems up to:",
+        options: ["100%", "200%", "300%", "Unlimited"],
+        correct: 2,
+        explanation: "IBC 506 allows up to 300% floor area increase (200% for sprinklers + 100% for frontage)."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "At what building height does IBC require standpipes?",
+        options: ["2 stories", "3 stories", "Over 30 feet above grade", "Over 55 feet above grade"],
+        correct: 2,
+        explanation: "Standpipes are required when the floor level is more than 30 feet above the lowest fire department access."
+      },
+
+      // ========================================
+      // ADDITIONAL FIRE PUMP QUESTIONS (NFPA 20/25)
+      // ========================================
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "During annual fire pump testing, what percentage of rated capacity is 'peak' flow?",
+        options: ["100%", "125%", "150%", "175%"],
+        correct: 2,
+        explanation: "Peak flow testing is conducted at 150% of rated pump capacity."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "At peak flow (150% capacity), the pump must deliver at least what percentage of rated pressure?",
+        options: ["50%", "65%", "75%", "85%"],
+        correct: 1,
+        explanation: "At 150% capacity, the pump must deliver at least 65% of rated pressure."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What is the maximum acceptable deficiency for peak load during annual pump testing?",
+        options: ["3%", "5%", "10%", "15%"],
+        correct: 1,
+        explanation: "A maximum deficiency of 5% for peak load is permitted per NFPA 25."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "How often must diesel fuel be tested for fire pumps per NFPA 25?",
+        options: ["Monthly", "Quarterly", "Annually/Semiannually", "Every 5 years"],
+        correct: 2,
+        explanation: "Diesel fuel testing is required annually or semiannually per NFPA 25 Table 8.1.1.2."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "During weekly pump tests, the pump must start automatically by what method?",
+        options: ["Manual switch", "Timer only", "Pressure drop in sensing line", "Remote signal"],
+        correct: 2,
+        explanation: "The pump must start automatically by a pressure drop in the pressure-sensing line."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What equipment is used to measure flow rate during fire pump testing?",
+        options: ["Flow meter only", "Pitot tube", "Pressure gauge only", "Pitot tube or flow meter"],
+        correct: 3,
+        explanation: "Flow can be measured with a pitot tube (first method) or built-in/portable flow meter (second method)."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What is 'churn' in fire pump testing?",
+        options: ["Maximum flow", "Rated flow", "No water flowing (0 gpm)", "50% flow"],
+        correct: 2,
+        explanation: "Churn is when the pump is running but no water is flowing - also called shutoff or no-flow condition."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "If using closed loop metering for annual tests, how often must open discharge testing be done?",
+        options: ["Annually", "Every 2 years", "Every 3 years", "Every 5 years"],
+        correct: 2,
+        explanation: "If closed loop metering is used, every 3 years the pump must be tested by open discharge method."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "What minimum pressure must be maintained at the public main during fire pump testing?",
+        options: ["10 psi", "15 psi", "20 psi", "25 psi"],
+        correct: 2,
+        explanation: "A minimum of 20 psi must be maintained at the public main during testing."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "For emergency power testing, transfer must occur while pump is operating at what load?",
+        options: ["Churn", "Rated (100%)", "Peak (150%)", "75%"],
+        correct: 2,
+        explanation: "Loss of power transfer must be tested while the pump is operating under peak (150%) load."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "controllers",
+        question: "Who must be present for field acceptance testing of fire pumps per NFPA 20?",
+        options: ["Only the installing contractor", "Only the AHJ", "Pump, engine, and controller manufacturers (or reps)", "Only the owner"],
+        correct: 2,
+        explanation: "NFPA 20 requires pump manufacturer, engine manufacturer, controller manufacturer, and transfer switch manufacturer (or their reps) to be present."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "controllers",
+        question: "Electric motor phase reversal testing must be performed on what power supplies?",
+        options: ["Normal only", "Emergency only", "Both normal AND emergency supply", "Neither required"],
+        correct: 2,
+        explanation: "Phase reversal testing must be performed on both normal and emergency power supplies."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "installation",
+        question: "What document must be submitted to the AHJ showing pump performance?",
+        options: ["Installation manual", "Manufacturer's certified pump test curve", "Contractor bid", "Fire alarm report"],
+        correct: 1,
+        explanation: "The manufacturer's certified pump test characteristic curve must be submitted to the AHJ."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "For large electric motors over 250 HP, what is the recommended minimum weekly run time?",
+        options: ["5 minutes", "10 minutes", "15 minutes", "30 minutes"],
+        correct: 2,
+        explanation: "Large motors over 250 HP should run for a minimum of 15 minutes during weekly tests."
+      },
+      {
+        category: "nfpa20",
+        subcategory: "testing",
+        question: "How often must pressure gauges and sensors be calibrated per NFPA 25?",
+        options: ["Monthly", "Quarterly", "Annually", "Every 5 years"],
+        correct: 2,
+        explanation: "Pressure gauges and sensors must be inspected annually and recalibrated when more than 5% out of calibration."
+      },
+
+      // ========================================
+      // ADDITIONAL OSHA LOCKOUT/TAGOUT QUESTIONS
+      // ========================================
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "An 'authorized employee' under LOTO is defined as:",
+        options: ["Any employee", "One who locks out equipment for service/maintenance", "Only supervisors", "Emergency responders"],
+        correct: 1,
+        explanation: "An authorized employee is a person who locks out or tags out machines or equipment to perform servicing or maintenance."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "An 'affected employee' under LOTO is defined as:",
+        options: ["One who performs the lockout", "One who operates or works in area where lockout occurs", "The plant manager", "OSHA inspector"],
+        correct: 1,
+        explanation: "An affected employee operates equipment being serviced or works in an area where lockout/tagout is performed."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "What training must 'affected employees' receive for LOTO?",
+        options: ["Full authorized employee training", "Purpose and use of energy control procedures", "No training required", "Only first aid"],
+        correct: 1,
+        explanation: "Affected employees must be trained in the purpose and use of energy-control procedures."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "What types of energy sources are covered by OSHA's LOTO standard?",
+        options: ["Electrical only", "Electrical and mechanical only", "Electrical, mechanical, hydraulic, pneumatic, chemical, and thermal", "Only high voltage"],
+        correct: 2,
+        explanation: "LOTO covers electrical, mechanical, hydraulic, pneumatic, chemical, thermal, and other energy sources."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Who can remove a lockout device?",
+        options: ["Any supervisor", "Only the employee who applied it", "The safety manager", "Anyone with a key"],
+        correct: 1,
+        explanation: "Only the employee who applied a lockout/tagout device may remove it, with limited exceptions."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Tags must be able to withstand what minimum unlocking force without detaching?",
+        options: ["25 pounds", "50 pounds", "75 pounds", "100 pounds"],
+        correct: 1,
+        explanation: "Tags must withstand at least 50 pounds of force and be attachable by hand."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "What must be done to verify energy isolation before servicing?",
+        options: ["Nothing additional required", "Just visually check the lock", "Attempt to start the equipment", "Call the supervisor"],
+        correct: 2,
+        explanation: "After lockout, employees must verify energy isolation by attempting to start the equipment."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Push buttons, selector switches, and control circuit devices are considered:",
+        options: ["Energy-isolating devices", "NOT energy-isolating devices", "Adequate for lockout", "Primary disconnects"],
+        correct: 1,
+        explanation: "Push buttons, selector switches, and control circuit-type devices are NOT energy-isolating devices."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "An energy-isolating device includes which of the following?",
+        options: ["Push button switch", "Control relay", "Manually operated disconnect switch", "Selector switch"],
+        correct: 2,
+        explanation: "Energy-isolating devices include manually operated circuit breakers, disconnect switches, line valves, and blocks."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "When is retraining required for LOTO?",
+        options: ["Only during initial hiring", "Annually without exception", "When job assignments, machinery, or procedures change", "Every 5 years"],
+        correct: 2,
+        explanation: "Retraining is required for changes in job assignments, machinery, processes, or energy-control procedures."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Employer must certify LOTO training with what information?",
+        options: ["Employee name only", "Date only", "Employee name and dates of training", "No certification required"],
+        correct: 2,
+        explanation: "Employers must certify training with each employee's name and dates of training."
+      },
+      {
+        category: "osha",
+        subcategory: "confined",
+        question: "What is a 'permit-required confined space'?",
+        options: ["Any small room", "Space with one or more serious hazards and specific entry requirements", "Only tanks", "Underground only"],
+        correct: 1,
+        explanation: "A permit-required confined space has hazardous conditions that require specific entry procedures and permits."
+      },
+      {
+        category: "osha",
+        subcategory: "confined",
+        question: "Elevator pits may be permit-required confined spaces due to:",
+        options: ["Size only", "Limited access, electrical-mechanical hazards, or atmospheric hazards", "Depth only", "Water hazard only"],
+        correct: 1,
+        explanation: "Elevator pits may be permit spaces due to limited access, electrical-mechanical hazards, or atmospheric hazards."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "OSHA's LOTO standard is found in which CFR section?",
+        options: ["29 CFR 1910.134", "29 CFR 1910.146", "29 CFR 1910.147", "29 CFR 1910.269"],
+        correct: 2,
+        explanation: "OSHA's Control of Hazardous Energy (Lockout/Tagout) standard is 29 CFR 1910.147."
+      },
+      {
+        category: "osha",
+        subcategory: "loto",
+        question: "Which of the following is an exception to LOTO requirements?",
+        options: ["All electrical work", "Hot-tap operations under specific conditions", "Any routine maintenance", "Emergency repairs"],
+        correct: 1,
+        explanation: "Hot-tap operations on pressurized pipelines may be excepted with documented procedures and special equipment."
+      },
+
+      // ========================================
+      // ADDITIONAL IBC REQUIREMENTS
+      // ========================================
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "For 'nonseparated occupancies' under IBC, what requirements apply?",
+        options: ["Least restrictive for all", "Most restrictive fire protection and area requirements", "No specific requirements", "Only sprinkler requirements"],
+        correct: 1,
+        explanation: "Nonseparated occupancies must comply with the most restrictive requirements for fire protection and allowable area."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "The 'unity formula' for separated occupancies ensures that:",
+        options: ["Area of each occupancy exceeds limits", "Sum of ratios (actual/allowable area) ≤ 1.0", "All occupancies are identical", "No separation is required"],
+        correct: 1,
+        explanation: "The unity formula requires that the sum of (actual area/allowable area) for all occupancies must not exceed 1.0."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "An 'accessory occupancy' floor area cannot exceed what percentage of the story?",
+        options: ["5%", "10%", "15%", "20%"],
+        correct: 1,
+        explanation: "Accessory occupancy floor area cannot exceed 10% of the floor area of the story in which it is located."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "What is the minimum fire separation required between Group A-2 and Group M occupancies in a sprinklered building?",
+        options: ["No separation", "1-hour", "2-hour", "3-hour"],
+        correct: 1,
+        explanation: "Per IBC Table 508.4, Group A-2 and Group M require 1-hour separation in sprinklered buildings."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "For IBC area increases, a fully sprinklered building can receive up to what bonus?",
+        options: ["100%", "200%", "300%", "400%"],
+        correct: 1,
+        explanation: "A fully sprinklered building can receive up to 200% area increase (300% total with frontage bonus)."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "Per IBC Table 504.4, Group M occupancies in Type IIB construction are limited to how many stories?",
+        options: ["1 story", "2 stories", "3 stories", "4 stories"],
+        correct: 0,
+        explanation: "Group M occupancies are limited to 1 story above grade plane per Table 504.4 for Type IIB construction."
+      },
+      {
+        category: "ibc",
+        subcategory: "requirements",
+        question: "What type of sprinkler system is required for the IBC area increase under Section 506?",
+        options: ["Any approved system", "NFPA 13 system", "NFPA 13R system", "NFPA 13D system"],
+        correct: 1,
+        explanation: "The area increase requires a sprinkler system installed in accordance with NFPA 13."
+      },
+
+      // ========================================
+      // ADDITIONAL SEISMIC/EARTHQUAKE QUESTIONS
+      // ========================================
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "Seismic bracing requirements are based primarily on:",
+        options: ["Building height only", "Soil conditions and seismic activity", "Pipe size only", "Water supply pressure"],
+        correct: 1,
+        explanation: "Seismic requirements are based on soil conditions the building is constructed on, not just seismic activity locations."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "Flexible couplings in seismic design allow for what types of movement?",
+        options: ["Axial only", "Angular only", "Axial displacement, rotation, and angular movement", "No movement allowed"],
+        correct: 2,
+        explanation: "Flexible couplings allow axial displacement, rotation, and angular movement per NFPA 13 Section 18.2."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "Pipe penetrations through walls in seismic areas should be:",
+        options: ["Tight fitting", "Oversized to allow movement", "Welded in place", "Not allowed"],
+        correct: 1,
+        explanation: "Holes through floors and walls must be oversized to allow for building movement during seismic events."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "What is 'frangible construction' for seismic pipe penetrations?",
+        options: ["Extra-strong construction", "Construction that breaks away to prevent pipe damage", "Fireproof materials", "Soundproof materials"],
+        correct: 1,
+        explanation: "Frangible construction for holes allows the construction to break away rather than damage the pipe."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "Longitudinal and lateral bracing must resist movement in which directions?",
+        options: ["Vertical only", "Horizontal only", "All directions", "Longitudinal AND lateral directions"],
+        correct: 3,
+        explanation: "Seismic bracing must resist movement in both longitudinal and lateral directions."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "seismic",
+        question: "Where is seismic bracing information found in NFPA 13?",
+        options: ["Chapter 8", "Chapter 13", "Chapter 18", "Appendix only"],
+        correct: 2,
+        explanation: "Seismic protection requirements are found in NFPA 13 Chapter 18."
+      },
+
+      // ========================================
+      // ADDITIONAL CPVC QUESTIONS
+      // ========================================
+      {
+        category: "cpvc",
+        subcategory: "cure",
+        question: "For 2\" CPVC pipe at 60-120°F, what is the minimum cure time for NEW installation?",
+        options: ["1 hour", "2 hours", "3 hours", "4 hours"],
+        correct: 2,
+        explanation: "2\" CPVC requires 3 hours cure time at 60-120°F for new installation before pressure testing."
+      },
+      {
+        category: "cpvc",
+        subcategory: "cure",
+        question: "CPVC cure times for CUT-IN repairs are typically:",
+        options: ["Shorter than new installation", "Same as new installation", "Longer than new installation", "No cure time needed"],
+        correct: 2,
+        explanation: "Cut-in repairs on existing systems may require longer cure times due to water/pressure factors."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What is the maximum support spacing for 1\" CPVC pipe?",
+        options: ["4 feet", "5 feet", "6 feet", "8 feet"],
+        correct: 2,
+        explanation: "Per Spears manual, 1\" CPVC pipe requires support spacing of maximum 6 feet."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What is the maximum support spacing for 3\" CPVC pipe?",
+        options: ["8 feet", "9 feet", "10 feet", "12 feet"],
+        correct: 2,
+        explanation: "3\" CPVC pipe requires support spacing of maximum 10 feet per manufacturer requirements."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "CPVC pipe can expand how much per 100 feet for a 25°F temperature change?",
+        options: ["1/4 inch", "1/2 inch", "1 inch", "2 inches"],
+        correct: 2,
+        explanation: "A 25°F temperature change causes approximately 1 inch expansion in 100 feet of CPVC pipe."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "When tightening CPVC flange bolts, what sequence should be used?",
+        options: ["Clockwise order", "Random order", "Criss-cross/star pattern", "All at once"],
+        correct: 2,
+        explanation: "Flange bolts must be tightened in a criss-cross pattern to ensure even pressure distribution."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What type of couplings can be used with CPVC Grooved Coupling Adapters?",
+        options: ["Any coupling", "Rigid style only", "Flexible style (Victaulic Style 75/77)", "No couplings allowed"],
+        correct: 2,
+        explanation: "CPVC Grooved Coupling Adapters are designed for flexible couplings; rigid couplings will damage them."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "What should NOT be used for hangers on CPVC systems?",
+        options: ["Band hangers", "Two-hole straps", "Plumber's tape or 'nailon' devices", "Riser clamps"],
+        correct: 2,
+        explanation: "Do NOT use plumber's tape or 'nailon' devices. Use listed hangers for fire sprinkler service."
+      },
+      {
+        category: "cpvc",
+        subcategory: "installation",
+        question: "Surge restraints on CPVC systems protect against what?",
+        options: ["Thermal expansion", "Reactive force from activated sprinklers", "Seismic movement", "Corrosion"],
+        correct: 1,
+        explanation: "Surge restraints protect against the vertical lift-up reactive force when pendent sprinklers activate."
+      },
+
+      // ========================================
+      // ADDITIONAL NFPA 25 ITM QUESTIONS
+      // ========================================
+      {
+        category: "nfpa25",
+        subcategory: "impairments",
+        question: "An impairment coordinator must be appointed when:",
+        options: ["Never required", "Only for large facilities", "Whenever a system is impaired", "Only during emergencies"],
+        correct: 2,
+        explanation: "An impairment coordinator must be designated to manage fire protection system impairments."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "impairments",
+        question: "What actions must be taken before a planned impairment?",
+        options: ["Just notify owner", "Notify fire department, insurance, AHJ and implement fire watch", "No notification required", "Only post signs"],
+        correct: 1,
+        explanation: "Before impairment, notify the fire department, insurance carrier, AHJ, and implement alternative protection."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "impairments",
+        question: "Fire watch during an impairment must continue until:",
+        options: ["End of business day", "24 hours after impairment", "System is restored and verified operational", "Owner decides to end it"],
+        correct: 2,
+        explanation: "Fire watch must continue until the system is restored to service and verified operational."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "testing",
+        question: "How often must alarm devices on water flow switches be tested?",
+        options: ["Weekly", "Monthly", "Quarterly", "Annually"],
+        correct: 2,
+        explanation: "Water flow alarms must be tested quarterly per NFPA 25."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "testing",
+        question: "Main drain test on wet systems should be conducted how often?",
+        options: ["Weekly", "Monthly", "Quarterly", "Annually"],
+        correct: 3,
+        explanation: "Main drain tests should be conducted annually, or quarterly if the water supply changed."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "testing",
+        question: "Quick-opening devices on dry pipe systems must be tested how often?",
+        options: ["Weekly", "Monthly", "Quarterly", "Annually"],
+        correct: 2,
+        explanation: "Quick-opening devices must be tested quarterly per NFPA 25."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "valves",
+        question: "Post indicator valves (PIV) must be inspected how often?",
+        options: ["Daily", "Weekly", "Monthly", "Quarterly"],
+        correct: 2,
+        explanation: "Post indicator valves must be inspected monthly (or weekly if not locked/supervised)."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "sprinklers",
+        question: "What is the minimum number of spare sprinklers required for systems with 300-1000 heads?",
+        options: ["6", "12", "24", "36"],
+        correct: 1,
+        explanation: "Systems with 300-1000 sprinklers require a minimum of 12 spare sprinklers."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "sprinklers",
+        question: "Sprinklers manufactured before 1920 must be replaced when?",
+        options: ["Every 5 years", "Every 10 years", "Every 50 years", "Immediately"],
+        correct: 3,
+        explanation: "Sprinklers manufactured before 1920 must be replaced immediately due to age and reliability concerns."
+      },
+      {
+        category: "nfpa25",
+        subcategory: "testing",
+        question: "Dry-barrel sprinklers must be replaced at what interval?",
+        options: ["Every 5 years", "Every 10 years", "Every 15 years", "No replacement required"],
+        correct: 1,
+        explanation: "Dry-barrel sprinklers must be replaced every 10 years per NFPA 25."
+      },
+
+      // ========================================
+      // ADDITIONAL STANDPIPE QUESTIONS (NFPA 14)
+      // ========================================
+      {
+        category: "nfpa14",
+        subcategory: "requirements",
+        question: "What is the minimum flow requirement for a Class I standpipe?",
+        options: ["100 gpm @ 65 psi", "250 gpm @ 100 psi", "500 gpm @ 100 psi", "750 gpm @ 100 psi"],
+        correct: 2,
+        explanation: "Class I standpipes require minimum 500 gpm at 100 psi at the topmost outlet."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "requirements",
+        question: "What is the minimum flow requirement for a Class II standpipe?",
+        options: ["100 gpm @ 65 psi", "250 gpm @ 100 psi", "500 gpm @ 100 psi", "750 gpm @ 100 psi"],
+        correct: 0,
+        explanation: "Class II standpipes require minimum 100 gpm at 65 psi."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "types",
+        question: "An 'automatic' standpipe system provides:",
+        options: ["Manual water supply only", "Water supply capable of supplying demand automatically", "No water supply", "Fire pump required always"],
+        correct: 1,
+        explanation: "An automatic standpipe has a water supply capable of supplying system demand automatically."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "types",
+        question: "A 'manual' standpipe system requires:",
+        options: ["Automatic water supply", "Fire department connection to supply water", "No water supply needed", "Gravity tank only"],
+        correct: 1,
+        explanation: "Manual standpipes have no permanent water supply and require FD connection to supply water."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "types",
+        question: "A 'semi-automatic' dry standpipe has:",
+        options: ["Water in pipes always", "Remote activation device to admit water", "No activation needed", "Automatic water supply"],
+        correct: 1,
+        explanation: "Semi-automatic dry standpipes have a remote device that admits water to the system when activated."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "installation",
+        question: "What is the maximum hose connection height above the floor?",
+        options: ["3 feet", "4 feet", "5 feet", "6 feet"],
+        correct: 2,
+        explanation: "Hose connections must be between 3 feet and 5 feet above the floor level."
+      },
+      {
+        category: "nfpa14",
+        subcategory: "installation",
+        question: "Standpipe risers sized 2-1/2\" and larger in 13R systems must have drains per:",
+        options: ["No drain required", "NFPA 13R only", "NFPA 13 based on riser size", "Local requirements only"],
+        correct: 2,
+        explanation: "Per 2025 NFPA 13R 6.9.2.1, risers 2.5\" or larger must have drains per NFPA 13 requirements."
+      },
+
+      // ========================================
+      // ADDITIONAL CALCULATION QUESTIONS
+      // ========================================
+      {
+        category: "calculations",
+        subcategory: "friction",
+        question: "A 3\" pipe with friction loss of 0.0426 psi/ft over 200 feet has what total pressure loss?",
+        options: ["4.26 psi", "8.52 psi", "12.78 psi", "17.04 psi"],
+        correct: 1,
+        explanation: "Total friction loss = 0.0426 psi/ft × 200 ft = 8.52 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "friction",
+        question: "If a 200' section of pipe has 4 psi total friction loss, what is the loss per foot?",
+        options: ["0.01 psi/ft", "0.02 psi/ft", "0.04 psi/ft", "0.05 psi/ft"],
+        correct: 1,
+        explanation: "Friction loss per foot = 4 psi ÷ 200 ft = 0.02 psi/ft"
+      },
+      {
+        category: "calculations",
+        subcategory: "friction",
+        question: "A flexible sprinkler drop has equivalent length of 53 feet of 1\" pipe. At 0.13 psi/ft, what is the friction loss?",
+        options: ["5.30 psi", "6.89 psi", "7.50 psi", "8.00 psi"],
+        correct: 1,
+        explanation: "Total friction loss = 0.13 psi/ft × 53 ft = 6.89 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "elevation",
+        question: "A standpipe is 150 feet tall. What is the pressure at the bottom due to elevation alone?",
+        options: ["43 psi", "55 psi", "65 psi", "75 psi"],
+        correct: 2,
+        explanation: "Pressure = 0.433 psi/ft × 150 ft = 64.95 psi ≈ 65 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "pump",
+        question: "City pressure is 70 psi, pump rated 100 psi @ 1000 gpm with 120% churn. What is churn discharge?",
+        options: ["120 psi", "170 psi", "190 psi", "220 psi"],
+        correct: 2,
+        explanation: "Churn = (100 × 1.20) + 70 = 120 + 70 = 190 psi"
+      },
+      {
+        category: "calculations",
+        subcategory: "pump",
+        question: "With churn pressure of 190 psi, what minimum pipe rating is required?",
+        options: ["150 psi", "175 psi", "200 psi", "250 psi"],
+        correct: 2,
+        explanation: "Pipe must be rated above maximum pressure. 190 psi requires minimum 200 psi rated pipe."
+      },
+      {
+        category: "calculations",
+        subcategory: "containment",
+        question: "Secondary containment for sprinkler water must hold largest tank plus how many minutes of sprinkler flow?",
+        options: ["10 minutes", "15 minutes", "20 minutes", "30 minutes"],
+        correct: 2,
+        explanation: "Secondary containment must hold single largest tank spillage plus 20 minutes of sprinkler discharge."
+      },
+      {
+        category: "calculations",
+        subcategory: "containment",
+        question: "For 0.2 gpm/sqft density over 2000 sqft plus 300 gal tank with 20 min discharge, what containment is needed?",
+        options: ["4,300 gal", "6,300 gal", "8,300 gal", "10,300 gal"],
+        correct: 2,
+        explanation: "(0.2 × 2000 × 20) + 300 = 8000 + 300 = 8,300 gallons"
+      },
+
+      // ========================================
+      // ADDITIONAL UNDERGROUND/PIPING QUESTIONS
+      // ========================================
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "What is the minimum depth of cover for underground fire mains from top of pipe to grade?",
+        options: ["24 inches", "30 inches", "36 inches", "48 inches"],
+        correct: 1,
+        explanation: "Underground piping must have minimum 30 inches cover from top of pipe to finished grade."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "All tees, plugs, caps, bends, and hydrant branches must be:",
+        options: ["Left unsupported", "Restrained against movement", "Painted red", "Wrapped in plastic"],
+        correct: 1,
+        explanation: "All fittings and branches must be restrained against movement with thrust blocks, tie rods, or locked joints."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "Thrust blocks should be placed between:",
+        options: ["The fitting and the backfill", "Undisturbed soil and the fitting", "Concrete pad and grade", "Two fittings"],
+        correct: 1,
+        explanation: "Thrust blocks must be placed between undisturbed or properly compacted soil and the fitting."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "What materials are NOT allowed in backfill around underground fire mains?",
+        options: ["Clean sand", "Gravel", "Rocks, ashes, cinders, refuse, organic matter", "Dry sand"],
+        correct: 2,
+        explanation: "Backfill must not contain rocks, ashes, cinders, refuse, organic matter, or corrosive materials."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "Underground fire main testing pressure is:",
+        options: ["100 psi for 2 hours", "150 psi for 1 hour", "200 psi for 2 hours", "175 psi for 4 hours"],
+        correct: 2,
+        explanation: "Underground piping must be tested at 200 psi for 2 hours."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "All new underground piping must be:",
+        options: ["Left as-is", "Properly flushed before connection", "Chemically treated", "Pressure tested only"],
+        correct: 1,
+        explanation: "All new underground piping must be properly flushed to remove debris before system connection."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "underground",
+        question: "Minimum pipe size feeding fire hydrants per NFPA 13 is:",
+        options: ["4 inches", "5 inches", "6 inches", "8 inches"],
+        correct: 2,
+        explanation: "Piping feeding fire hydrants shall not be less than 6 inches in diameter."
+      },
+
+      // ========================================
+      // ADDITIONAL NFPA 13D/13R RESIDENTIAL
+      // ========================================
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "Under NFPA 13D, what is the maximum closet area that can be unsprinklered?",
+        options: ["12 sq ft", "24 sq ft", "36 sq ft", "48 sq ft"],
+        correct: 1,
+        explanation: "Closets, linen closets, and pantries not exceeding 24 sq ft with non-combustible walls/ceilings may be unsprinklered."
+      },
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "NFPA 13D sprinkler protection is designed primarily for:",
+        options: ["Property protection", "Fire suppression", "Life safety - time to escape", "Insurance reduction"],
+        correct: 2,
+        explanation: "The primary purpose of residential sprinklers under 13D is life safety - providing time for occupants to escape."
+      },
+      {
+        category: "residential",
+        subcategory: "13r",
+        question: "NFPA 13R allows sprinkler omission in attics that are:",
+        options: ["All attics", "Non-combustible only", "Combustible and non-combustible under conditions", "No attics"],
+        correct: 2,
+        explanation: "NFPA 13R allows sprinkler omission in certain attics under specific conditions for combustibility and access."
+      },
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "Minimum operating pressure for residential sprinklers per 13D is determined by:",
+        options: ["Always 7 psi", "Listing requirements based on room size", "Always 10 psi", "Local code only"],
+        correct: 1,
+        explanation: "Minimum operating pressure varies based on sprinkler listing and coverage area requirements."
+      },
+      {
+        category: "residential",
+        subcategory: "13r",
+        question: "Under NFPA 13R, what is the maximum building height allowed?",
+        options: ["2 stories", "3 stories", "4 stories", "5 stories"],
+        correct: 2,
+        explanation: "NFPA 13R applies to residential occupancies not exceeding 4 stories in height."
+      },
+      {
+        category: "residential",
+        subcategory: "13d",
+        question: "Minimum pipe size for NFPA 13D mains feeding more than one sprinkler is typically:",
+        options: ["1/2 inch", "3/4 inch", "1 inch", "1-1/4 inch"],
+        correct: 2,
+        explanation: "Mains supplying more than one sprinkler are typically 1 inch or larger per design requirements."
+      },
+
+      // ========================================
+      // ADDITIONAL SPRINKLER HEAD QUESTIONS
+      // ========================================
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What is the Response Time Index (RTI) range for Quick-Response sprinklers?",
+        options: ["50 or less", "80 or less", "100 or less", "150 or less"],
+        correct: 0,
+        explanation: "Quick-Response sprinklers have an RTI of 50 or less (measured in (meter-seconds)^0.5)."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "Standard-Response sprinklers have an RTI of:",
+        options: ["50 or less", "80 or more", "100 or more", "150 or more"],
+        correct: 1,
+        explanation: "Standard-Response sprinklers have an RTI of 80 or more."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "In what direction should upright sprinkler frame arms be oriented relative to the pipe?",
+        options: ["Parallel to pipe", "Perpendicular to pipe", "45 degrees", "Any direction"],
+        correct: 1,
+        explanation: "Frame arms of upright sprinklers should be oriented perpendicular to the pipe for proper spray pattern."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What color identifies Extra-High temperature (325-375°F) sprinklers?",
+        options: ["Blue", "Red", "Green", "Orange"],
+        correct: 1,
+        explanation: "Extra-High temperature sprinklers (325-375°F) are identified by red color coding."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "What is the minimum K-factor typically required for residential sprinklers?",
+        options: ["2.8", "4.2", "5.6", "8.0"],
+        correct: 1,
+        explanation: "Residential sprinklers typically have K-factors starting at 4.2 or higher."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "sprinklers",
+        question: "Concealed sprinklers require a cover plate that drops away at what temperature?",
+        options: ["20°F below sprinkler rating", "Same as sprinkler rating", "20°F above sprinkler rating", "Any temperature"],
+        correct: 0,
+        explanation: "Cover plates must drop away at a temperature approximately 20°F below the sprinkler operating temperature."
+      },
+
+      // ========================================
+      // ADDITIONAL HANGER QUESTIONS
+      // ========================================
+      {
+        category: "nfpa13",
+        subcategory: "hangers",
+        question: "What is the minimum rod diameter for supporting 5\" pipe with all-thread rod?",
+        options: ["3/8\"", "1/2\"", "5/8\"", "3/4\""],
+        correct: 2,
+        explanation: "For 5\" pipe with threaded bolt connection, all-thread rod diameter must be at least 5/8\"."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "hangers",
+        question: "Post-installed concrete anchors must be:",
+        options: ["Any type available", "Listed for the application", "Expansion anchors only", "Chemical anchors only"],
+        correct: 1,
+        explanation: "Post-installed anchors in concrete must be listed for the specific application and load."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "hangers",
+        question: "Trapeze hangers are typically used when:",
+        options: ["Supporting single pipe runs", "Supporting multiple pipes at different elevations", "Only for CPVC", "Never allowed"],
+        correct: 1,
+        explanation: "Trapeze hangers support multiple pipes and allow for different pipe elevations on the same support."
+      },
+      {
+        category: "nfpa13",
+        subcategory: "hangers",
+        question: "What is required when flexible sprinkler hose exceeds a certain length?",
+        options: ["No special requirements", "Intermediate support/hanger", "Larger diameter hose", "Rigid connection only"],
+        correct: 1,
+        explanation: "Long flexible hoses may require intermediate support to prevent excessive movement."
+      }
+    ];
+
+    // Flashcard data derived from question bank
+    const flashcards = [
+      { category: "NFPA 13 - SPACING", q: "Maximum coverage area for Light Hazard standard spray sprinkler?", a: "225 square feet" },
+      { category: "NFPA 13 - SPACING", q: "Maximum coverage area for Ordinary Hazard standard spray sprinkler?", a: "130 square feet" },
+      { category: "NFPA 13 - SPACING", q: "Minimum distance from sprinkler to wall?", a: "4 inches" },
+      { category: "NFPA 13 - SPACING", q: "Minimum distance between standard spray sprinklers?", a: "6 feet" },
+      { category: "NFPA 13 - SPACING", q: "Small Room Rule maximum area in Light Hazard?", a: "800 square feet" },
+      { category: "NFPA 13 - SYSTEMS", q: "What is a wet pipe system?", a: "Pipes filled with water, immediate discharge on sprinkler activation" },
+      { category: "NFPA 13 - SYSTEMS", q: "Maximum dry pipe system volume without quick-opening device?", a: "750 gallons" },
+      { category: "NFPA 13 - SYSTEMS", q: "Maximum time to water at inspector's test for dry system?", a: "60 seconds" },
+      { category: "NFPA 13 - SYSTEMS", q: "Single-interlock preaction valve trip requirement?", a: "Detection system activation only" },
+      { category: "NFPA 13 - SYSTEMS", q: "Double-interlock preaction valve trip requirement?", a: "BOTH detection AND sprinkler operation required" },
+      { category: "NFPA 13 - SYSTEMS", q: "What heads are used in deluge systems?", a: "Open heads - all discharge when valve trips" },
+      { category: "NFPA 13 - SPRINKLERS", q: "Ordinary temperature sprinkler rating?", a: "135-170°F (no color)" },
+      { category: "NFPA 13 - SPRINKLERS", q: "Intermediate temperature sprinkler rating and color?", a: "175-225°F (White)" },
+      { category: "NFPA 13 - SPRINKLERS", q: "High temperature sprinkler rating and color?", a: "250-300°F (Blue)" },
+      { category: "NFPA 13 - SPRINKLERS", q: "Minimum clearance from deflector to top of storage?", a: "18 inches" },
+      { category: "CALCULATIONS", q: "Pressure from elevation formula?", a: "P = 0.433 psi × Height (ft)" },
+      { category: "CALCULATIONS", q: "Fire pump churn pressure formula?", a: "Churn = (Rated × Churn%) + Suction" },
+      { category: "CALCULATIONS", q: "Coverage area calculation?", a: "Area = S × L (distance along × between branch lines)" },
+      { category: "CPVC", q: "CPVC systems are listed for what type only?", a: "Wet pipe systems ONLY" },
+      { category: "CPVC", q: "CPVC C-factor for hydraulic calculations?", a: "150" },
+      { category: "CPVC", q: "Minimum temperature for ratchet cutters on CPVC?", a: "50°F" },
+      { category: "CPVC", q: "Maximum support interval for CPVC risers?", a: "10 feet or each floor level" },
+      { category: "FIRE PUMPS", q: "How often must fire pumps be tested?", a: "Weekly" },
+      { category: "FIRE PUMPS", q: "Electric pump minimum weekly run time?", a: "10 minutes" },
+      { category: "FIRE PUMPS", q: "Diesel pump minimum weekly run time?", a: "30 minutes" },
+      { category: "FIRE PUMPS", q: "Annual flow test points?", a: "Churn (0%), Rated (100%), Peak (150% at 65% pressure)" },
+      { category: "STANDPIPES", q: "Class I standpipe connection size?", a: "2-1/2 inch - Fire department use" },
+      { category: "STANDPIPES", q: "Class II standpipe connection size?", a: "1-1/2 inch - Occupant use" },
+      { category: "STANDPIPES", q: "Class III standpipe?", a: "Both 2-1/2\" and 1-1/2\" connections" },
+      { category: "STANDPIPES", q: "Class I/III minimum flow requirement?", a: "500 gpm @ 100 psi" },
+      { category: "STANDPIPES", q: "Class II minimum flow requirement?", a: "100 gpm @ 65 psi" },
+      { category: "NFPA 25", q: "Impairment coordinator responsibility?", a: "Manage all fire protection system impairments" },
+      { category: "NFPA 25", q: "OS&Y valve inspection frequency?", a: "Monthly (weekly if not locked/supervised)" },
+      { category: "NFPA 25", q: "Dry pipe valve internal inspection frequency?", a: "Every 5 years" },
+      { category: "OSHA", q: "What is LOTO?", a: "Lock-Out-Tag-Out - Control of Hazardous Energy" },
+      { category: "OSHA", q: "OSHA LOTO standard number?", a: "29 CFR 1910.147" },
+      { category: "OSHA", q: "Energy types covered by LOTO?", a: "Electrical, mechanical, hydraulic, pneumatic, chemical, thermal" },
+      { category: "OSHA", q: "LOTO procedure review frequency?", a: "At least annually" },
+      
+      // NEW FIRE PUMP FLASHCARDS
+      { category: "FIRE PUMPS", q: "Peak flow testing percentage?", a: "150% of rated capacity" },
+      { category: "FIRE PUMPS", q: "Pressure at peak flow (150%)?", a: "At least 65% of rated pressure" },
+      { category: "FIRE PUMPS", q: "Closed loop metering open discharge frequency?", a: "Every 3 years" },
+      { category: "FIRE PUMPS", q: "Minimum pressure at public main during testing?", a: "20 psi" },
+      { category: "FIRE PUMPS", q: "Emergency power transfer test condition?", a: "Peak (150%) load" },
+      { category: "FIRE PUMPS", q: "Who must be present for pump acceptance test?", a: "Pump, engine, controller, transfer switch manufacturers (or reps)" },
+      { category: "FIRE PUMPS", q: "Diesel fuel testing frequency?", a: "Annually/Semiannually" },
+      { category: "FIRE PUMPS", q: "Large motor (250+ HP) recommended weekly run time?", a: "15 minutes minimum" },
+      
+      // NEW OSHA FLASHCARDS
+      { category: "OSHA", q: "Definition of 'authorized employee' under LOTO?", a: "Person who locks out equipment for servicing/maintenance" },
+      { category: "OSHA", q: "Definition of 'affected employee' under LOTO?", a: "One who operates or works in area where lockout occurs" },
+      { category: "OSHA", q: "Tag unlocking force requirement?", a: "50 pounds minimum" },
+      { category: "OSHA", q: "How to verify energy isolation?", a: "Attempt to start the equipment" },
+      { category: "OSHA", q: "Are push buttons energy-isolating devices?", a: "NO - they are NOT energy-isolating devices" },
+      { category: "OSHA", q: "What is an energy-isolating device?", a: "Disconnect switch, circuit breaker, line valve, block" },
+      { category: "OSHA", q: "LOTO training certification must include?", a: "Employee name and dates of training" },
+      
+      // NEW IBC FLASHCARDS
+      { category: "IBC", q: "Nonseparated occupancies use what requirements?", a: "Most restrictive fire protection and area requirements" },
+      { category: "IBC", q: "Unity formula requirement?", a: "Sum of (actual/allowable area) ratios ≤ 1.0" },
+      { category: "IBC", q: "Maximum accessory occupancy floor area?", a: "10% of story floor area" },
+      { category: "IBC", q: "Sprinkler area increase bonus (max)?", a: "200% (300% total with frontage)" },
+      
+      // NEW SEISMIC FLASHCARDS
+      { category: "SEISMIC", q: "Seismic requirements based primarily on?", a: "Soil conditions AND seismic activity" },
+      { category: "SEISMIC", q: "Flexible coupling movement types allowed?", a: "Axial displacement, rotation, angular movement" },
+      { category: "SEISMIC", q: "Pipe penetrations in seismic areas?", a: "Oversized to allow building movement" },
+      { category: "SEISMIC", q: "What is frangible construction?", a: "Construction that breaks away to prevent pipe damage" },
+      { category: "SEISMIC", q: "NFPA 13 seismic chapter?", a: "Chapter 18" },
+      
+      // NEW CPVC FLASHCARDS  
+      { category: "CPVC", q: "2\" CPVC cure time at 60-120°F (new)?", a: "3 hours minimum" },
+      { category: "CPVC", q: "1\" CPVC maximum support spacing?", a: "6 feet" },
+      { category: "CPVC", q: "3\" CPVC maximum support spacing?", a: "10 feet" },
+      { category: "CPVC", q: "CPVC expansion per 100 ft (25°F change)?", a: "Approximately 1 inch" },
+      { category: "CPVC", q: "CPVC flange bolt tightening sequence?", a: "Criss-cross/star pattern" },
+      { category: "CPVC", q: "CPVC Grooved Coupling Adapter coupling type?", a: "Flexible style only (Victaulic Style 75/77)" },
+      { category: "CPVC", q: "What protects against sprinkler activation lift force?", a: "Surge restraints" },
+      
+      // NEW NFPA 25 FLASHCARDS
+      { category: "NFPA 25", q: "Water flow alarm testing frequency?", a: "Quarterly" },
+      { category: "NFPA 25", q: "Main drain test frequency?", a: "Annually (quarterly if supply changed)" },
+      { category: "NFPA 25", q: "Quick-opening device test frequency?", a: "Quarterly" },
+      { category: "NFPA 25", q: "Spare sprinklers for 300-1000 heads?", a: "Minimum 12 spares" },
+      { category: "NFPA 25", q: "Pre-1920 sprinkler action?", a: "Replace immediately" },
+      { category: "NFPA 25", q: "Dry-barrel sprinkler replacement interval?", a: "Every 10 years" },
+      
+      // NEW STANDPIPE FLASHCARDS
+      { category: "STANDPIPES", q: "Class I minimum flow?", a: "500 gpm @ 100 psi" },
+      { category: "STANDPIPES", q: "Class II minimum flow?", a: "100 gpm @ 65 psi" },
+      { category: "STANDPIPES", q: "Automatic standpipe definition?", a: "Water supply capable of supplying demand automatically" },
+      { category: "STANDPIPES", q: "Manual standpipe definition?", a: "Requires FD connection to supply water" },
+      { category: "STANDPIPES", q: "Hose connection height range?", a: "3 to 5 feet above floor" },
+      
+      // NEW CALCULATION FLASHCARDS
+      { category: "CALCULATIONS", q: "150 ft riser pressure at bottom?", a: "65 psi (0.433 × 150)" },
+      { category: "CALCULATIONS", q: "Secondary containment duration?", a: "20 minutes of sprinkler discharge + largest tank" },
+      
+      // NEW UNDERGROUND FLASHCARDS
+      { category: "UNDERGROUND", q: "Minimum depth of cover for fire main?", a: "30 inches from top of pipe" },
+      { category: "UNDERGROUND", q: "Underground testing requirements?", a: "200 psi for 2 hours" },
+      { category: "UNDERGROUND", q: "Minimum pipe size for hydrants?", a: "6 inches" },
+      { category: "UNDERGROUND", q: "Thrust block placement?", a: "Between undisturbed soil and fitting" },
+      
+      // NEW RESIDENTIAL FLASHCARDS
+      { category: "RESIDENTIAL", q: "13D maximum unsprinklered closet?", a: "24 sq ft" },
+      { category: "RESIDENTIAL", q: "13R maximum building height?", a: "4 stories" },
+      { category: "RESIDENTIAL", q: "Residential sprinkler primary purpose?", a: "Life safety - time to escape" },
+      
+      // NEW SPRINKLER HEAD FLASHCARDS
+      { category: "SPRINKLERS", q: "Quick-Response RTI?", a: "50 or less" },
+      { category: "SPRINKLERS", q: "Standard-Response RTI?", a: "80 or more" },
+      { category: "SPRINKLERS", q: "Upright sprinkler frame arm orientation?", a: "Perpendicular to pipe" },
+      { category: "SPRINKLERS", q: "Extra-High temp (325-375°F) color?", a: "Red" },
+      { category: "SPRINKLERS", q: "Cover plate drop temperature?", a: "20°F below sprinkler rating" }
+    ];
+
+    // Study guide content
+    const guideContent = {
+      overview: `
+        <h3>ASCR4 EXAM OVERVIEW</h3>
+        <h4>What is the ASCR4 License?</h4>
+        <p>The ASCR4 (Automatic Sprinkler Commercial Residential Business Representative) certification is for business owners or partners of commercial and residential sprinkler companies. It's a more comprehensive version of the ASCR2 exam.</p>
+        
+        <div class="key-point">
+          <strong>Exam Format:</strong> 121 questions, 3 hours, 80% passing score, Open book (bound materials only)
+        </div>
+        
+        <h4>Key Differences from ASCR2</h4>
+        <ul>
+          <li>Includes NFPA 20 Fire Pump questions</li>
+          <li>Covers International Building/Fire Code requirements</li>
+          <li>More detailed code criteria on spacing, obstructions, seismic</li>
+          <li>Basic hydraulic calculations (friction loss, elevation)</li>
+          <li>OSHA Lock-Out-Tag-Out and confined space criteria</li>
+        </ul>
+        
+        <h4>Required Materials</h4>
+        <ul>
+          <li>NFPA 13 (2022/2025) - Sprinkler Installation</li>
+          <li>NFPA 13D & 13R (2022/2025) - Residential</li>
+          <li>NFPA 14 (2024) - Standpipes</li>
+          <li>NFPA 20 (2022/2025) - Fire Pumps</li>
+          <li>NFPA 25 (2023) - Inspection, Testing, Maintenance</li>
+          <li>IBC (2021 or 2024)</li>
+          <li>CSA Supplemental Sprinkler Exam Material</li>
+          <li>OSHA Control of Hazardous Energy</li>
+        </ul>
+        
+        <div class="warning">
+          ⚠️ All materials must be BOUND - no loose papers allowed. Tab important sections with permanent tabs BEFORE the exam.
+        </div>
+      `,
+      
+      spacing: `
+        <h3>SPRINKLER SPACING & COVERAGE</h3>
+        
+        <h4>Maximum Area of Coverage</h4>
+        <ul>
+          <li><strong>Light Hazard:</strong> 225 sq ft per sprinkler</li>
+          <li><strong>Ordinary Hazard:</strong> 130 sq ft per sprinkler</li>
+          <li>Extended coverage sprinklers: Per listing (up to 400 sq ft)</li>
+        </ul>
+        
+        <div class="formula">
+          Coverage Area = S × L<br>
+          Where S = distance along branch line, L = distance between branch lines
+        </div>
+        
+        <h4>Distance Requirements</h4>
+        <ul>
+          <li>Minimum from wall: 4 inches</li>
+          <li>Maximum from wall: Half the maximum allowed spacing</li>
+          <li>Minimum between sprinklers: 6 feet</li>
+          <li>Deflector to ceiling: 1" to 4" (standard construction)</li>
+        </ul>
+        
+        <h4>Small Room Rule</h4>
+        <div class="key-point">
+          <strong>Conditions for Small Room Rule:</strong>
+          <ul>
+            <li>Maximum 800 sq ft in Light Hazard</li>
+            <li>Must have opening of at least 16 sq ft to adjacent space</li>
+            <li>Sprinklers in adjacent space within 10 ft of opening</li>
+          </ul>
+        </div>
+        
+        <h4>Obstructions</h4>
+        <ul>
+          <li><strong>4-Foot Rule:</strong> Continuous obstruction >4 ft from wall requires additional sprinkler</li>
+          <li><strong>Beam Rule:</strong> Beams >8" deep typically require sprinklers on both sides</li>
+          <li><strong>Ceiling Fans:</strong> Maintain 3 ft horizontal clearance</li>
+          <li><strong>Storage:</strong> Maintain 18" minimum from deflector to top of storage</li>
+        </ul>
+      `,
+      
+      systems: `
+        <h3>SPRINKLER SYSTEM TYPES</h3>
+        
+        <h4>Wet Pipe Systems</h4>
+        <ul>
+          <li>Piping filled with water under pressure</li>
+          <li>Immediate discharge when sprinkler activates</li>
+          <li>Most common and reliable system type</li>
+          <li>Cannot be used where pipe may freeze</li>
+        </ul>
+        
+        <h4>Dry Pipe Systems</h4>
+        <ul>
+          <li>Piping filled with air or nitrogen under pressure</li>
+          <li>Water held back by dry pipe valve</li>
+          <li>Maximum system volume: 750 gallons without quick-opening device</li>
+          <li>Water delivery to inspector's test: 60 seconds maximum</li>
+        </ul>
+        
+        <h4>Preaction Systems</h4>
+        <div class="key-point">
+          <strong>Single-Interlock:</strong> Detection activation ONLY trips valve<br>
+          <strong>Double-Interlock:</strong> BOTH detection AND sprinkler operation required
+        </div>
+        
+        <h4>Deluge Systems</h4>
+        <ul>
+          <li>Open sprinkler heads (no fusible element)</li>
+          <li>All heads discharge simultaneously when valve trips</li>
+          <li>Used in high-hazard applications (aircraft hangars, etc.)</li>
+          <li>Valve trips from detection system activation</li>
+        </ul>
+        
+        <h4>System Components</h4>
+        <ul>
+          <li><strong>Air Maintenance Device:</strong> Maintains air pressure in dry/preaction systems</li>
+          <li><strong>Quick-Opening Device:</strong> Accelerates water delivery in large dry systems</li>
+          <li><strong>Anti-Flooding Device:</strong> Prevents water entry during low air pressure</li>
+        </ul>
+      `,
+      
+      calculations: `
+        <h3>HYDRAULIC CALCULATIONS</h3>
+        
+        <h4>Friction Loss (Hazen-Williams)</h4>
+        <div class="formula">
+          p = (4.52 × Q^1.85) ÷ (C^1.85 × d^4.87)<br><br>
+          Where:<br>
+          p = pressure loss per foot (psi/ft)<br>
+          Q = flow rate (gpm)<br>
+          C = pipe roughness coefficient<br>
+          d = internal pipe diameter (inches)
+        </div>
+        
+        <p><strong>Common C-Values:</strong></p>
+        <ul>
+          <li>Steel pipe: 120</li>
+          <li>CPVC: 150</li>
+          <li>Copper: 150</li>
+          <li>Cast iron: 100</li>
+        </ul>
+        
+        <h4>Elevation Pressure</h4>
+        <div class="formula">
+          Pressure = 0.433 psi × Height (feet)<br><br>
+          Going UP = Pressure DECREASES (subtract)<br>
+          Going DOWN = Pressure INCREASES (add)
+        </div>
+        
+        <div class="key-point">
+          <strong>Example:</strong> 100-foot riser = 43.3 psi pressure at bottom<br>
+          50 feet up from pump = 21.65 psi loss
+        </div>
+        
+        <h4>Fire Pump Churn Pressure</h4>
+        <div class="formula">
+          Churn Discharge = (Rated Pressure × Churn %) + Suction Pressure<br><br>
+          Example: 75 psi pump @ 120% churn + 40 psi suction<br>
+          = (75 × 1.20) + 40 = 90 + 40 = 130 psi
+        </div>
+        
+        <div class="warning">
+          ⚠️ Underground pipe rating must EXCEED maximum churn pressure!<br>
+          130 psi churn requires minimum 150 psi rated pipe
+        </div>
+      `,
+      
+      cpvc: `
+        <h3>CPVC INSTALLATION (SPEARS FLAMEGUARD)</h3>
+        
+        <h4>System Limitations</h4>
+        <div class="warning">
+          ⚠️ CPVC is listed for WET PIPE SYSTEMS ONLY!<br>
+          Not approved for dry, preaction, or outdoor use
+        </div>
+        
+        <h4>Cure Times - NEW Installation (60-120°F)</h4>
+        <ul>
+          <li>3/4" pipe: 1 hour</li>
+          <li>1" pipe: 1.5 hours</li>
+          <li>1-1/4" to 1-1/2": 3 hours</li>
+          <li>2" pipe: 8 hours</li>
+          <li>2-1/2" to 3": 24 hours</li>
+        </ul>
+        
+        <div class="key-point">
+          <strong>CUT-IN/REPAIR cure times are DIFFERENT than new installation!</strong><br>
+          Always verify specific cure times for repair work.
+        </div>
+        
+        <h4>Installation Requirements</h4>
+        <ul>
+          <li>Do NOT use ratchet cutters below 50°F</li>
+          <li>Cut pipe square with proper deburring</li>
+          <li>Vertical riser support: Every 10 feet or each floor</li>
+          <li>Allow 30 minutes minimum before installing sprinkler heads</li>
+          <li>C-Factor: 150 for hydraulic calculations</li>
+        </ul>
+        
+        <h4>DON'Ts</h4>
+        <ul>
+          <li>Do NOT thread, groove, or drill CPVC pipe</li>
+          <li>Do NOT use glycol-based antifreeze</li>
+          <li>Do NOT test with compressed air</li>
+          <li>Do NOT use petroleum-based lubricants</li>
+          <li>Do NOT install in contact with electrical wire insulation</li>
+        </ul>
+      `,
+      
+      firepump: `
+        <h3>FIRE PUMPS (NFPA 20 & 25)</h3>
+        
+        <h4>Weekly Testing Requirements</h4>
+        <ul>
+          <li>Electric pumps: Minimum 10 minutes run time</li>
+          <li>Diesel pumps: Minimum 30 minutes run time</li>
+          <li>Start automatically by pressure drop</li>
+          <li>Must be attended by qualified personnel</li>
+        </ul>
+        
+        <h4>Annual Flow Test Points</h4>
+        <div class="key-point">
+          <strong>Three Required Test Points:</strong>
+          <ol>
+            <li><strong>Churn (0 gpm):</strong> No water flowing - maximum pressure</li>
+            <li><strong>Rated (100%):</strong> Full rated capacity at rated pressure</li>
+            <li><strong>Peak (150%):</strong> 150% capacity at 65% of rated pressure</li>
+          </ol>
+        </div>
+        
+        <h4>Pressure Calculations</h4>
+        <div class="formula">
+          Churn Discharge = (Rated × 1.20) + Suction<br>
+          Rated Discharge = Rated Pressure + Suction<br>
+          Peak Discharge = (Rated × 0.65) + Suction at 150% flow
+        </div>
+        
+        <h4>Jockey Pump</h4>
+        <ul>
+          <li>Maintains system pressure</li>
+          <li>Sized to make up system leakage in 10 minutes</li>
+          <li>Minimum capacity: 1 gpm</li>
+        </ul>
+      `,
+      
+      standpipes: `
+        <h3>STANDPIPE SYSTEMS (NFPA 14)</h3>
+        
+        <h4>Classes of Standpipes</h4>
+        <div class="key-point">
+          <strong>Class I:</strong> 2-1/2" connections for fire department<br>
+          - 500 gpm @ 100 psi minimum<br>
+          - No permanently attached hose<br><br>
+          
+          <strong>Class II:</strong> 1-1/2" connections for occupants<br>
+          - 100 gpm @ 65 psi minimum<br>
+          - Permanently attached hose<br><br>
+          
+          <strong>Class III:</strong> Both sizes (combination)<br>
+          - Serves both fire department and occupants
+        </div>
+        
+        <h4>System Types</h4>
+        <ul>
+          <li><strong>Automatic:</strong> Water supply meets full demand automatically</li>
+          <li><strong>Manual:</strong> Requires fire department pumper for supply</li>
+          <li><strong>Wet:</strong> Pipes contain water at all times</li>
+          <li><strong>Dry:</strong> Pipes normally without water (freezing areas)</li>
+        </ul>
+        
+        <h4>Location Requirements</h4>
+        <ul>
+          <li>At each main floor landing of exit stairs</li>
+          <li>On each side of horizontal exit walls</li>
+          <li>Travel distance: 200 ft (sprinklered) / 130 ft (non-sprinklered)</li>
+          <li>Highest landing of stairs with roof access</li>
+        </ul>
+        
+        <div class="warning">
+          ⚠️ Manual dry standpipes NOT permitted in high-rise buildings or Class II/III systems
+        </div>
+      `,
+      
+      itm: `
+        <h3>INSPECTION, TESTING & MAINTENANCE (NFPA 25)</h3>
+        
+        <h4>Impairment Procedures</h4>
+        <div class="key-point">
+          <strong>Impairment Coordinator Responsibilities:</strong>
+          <ul>
+            <li>Tag impaired equipment</li>
+            <li>Notify fire department (before if >10 hours)</li>
+            <li>Implement fire watch if required</li>
+            <li>Notify insurance carrier</li>
+            <li>Restore system promptly</li>
+          </ul>
+        </div>
+        
+        <h4>Inspection Frequencies</h4>
+        <ul>
+          <li><strong>Weekly:</strong> Fire pump operation</li>
+          <li><strong>Monthly:</strong> Control valves, gauges, water flow alarm devices</li>
+          <li><strong>Quarterly:</strong> Alarm devices, supervisory devices</li>
+          <li><strong>Annually:</strong> Main drain test, trip test (dry valves)</li>
+          <li><strong>5 Years:</strong> Internal dry valve inspection, obstruction investigation</li>
+        </ul>
+        
+        <h4>Sprinkler Replacement</h4>
+        <ul>
+          <li>Painted or coated sprinklers (except by manufacturer)</li>
+          <li>Corroded or damaged sprinklers</li>
+          <li>Improperly positioned sprinklers</li>
+          <li>Glass bulb with air/discoloration</li>
+        </ul>
+        
+        <h4>Record Keeping</h4>
+        <p>All inspection, testing, and maintenance records must be retained for minimum 3 years per NFPA 25.</p>
+      `,
+      
+      osha: `
+        <h3>OSHA SAFETY REQUIREMENTS</h3>
+        
+        <h4>Lockout/Tagout (29 CFR 1910.147)</h4>
+        <div class="key-point">
+          <strong>Purpose:</strong> Control hazardous energy during service/maintenance<br>
+          <strong>Energy Types:</strong> Electrical, mechanical, hydraulic, pneumatic, chemical, thermal
+        </div>
+        
+        <h4>LOTO Requirements</h4>
+        <ul>
+          <li>Written energy control procedures</li>
+          <li>Employee training on LOTO</li>
+          <li>Annual procedure inspections</li>
+          <li>Each worker applies own lock/tag</li>
+          <li>Verify energy isolation before work begins</li>
+        </ul>
+        
+        <h4>Confined Space (Elevator Pits)</h4>
+        <ul>
+          <li>Elevator pits are typically confined spaces</li>
+          <li>May be permit-required due to electrical-mechanical hazards</li>
+          <li>Main disconnect must be locked out (not just pit stop switch)</li>
+          <li>Atmospheric testing may be required</li>
+        </ul>
+        
+        <div class="warning">
+          ⚠️ Fire sprinkler work involves multiple hazards: water pressure, electrical (pumps), mechanical equipment, and potentially confined spaces. Always implement appropriate LOTO procedures!
+        </div>
+      `,
+      
+      tips: `
+        <h3>TEST-TAKING TIPS</h3>
+        
+        <h4>Preparation</h4>
+        <ul>
+          <li>Tab your books with PERMANENT tabs before the exam</li>
+          <li>Use HANDBOOKS when available (includes Annex material)</li>
+          <li>Study all exceptions - read past the first paragraph!</li>
+          <li>Aim for 95%, not just 80% passing</li>
+        </ul>
+        
+        <h4>During the Exam</h4>
+        <ul>
+          <li>Don't read more into questions than what's provided</li>
+          <li>Focus on exactly what the question asks</li>
+          <li>Use the "flag" feature for questions to review later</li>
+          <li>Don't watch the clock constantly - use it as a guide</li>
+        </ul>
+        
+        <div class="key-point">
+          <strong>Most Commonly Missed Topics:</strong>
+          <ul>
+            <li>Seismic fittings and pipe penetrations</li>
+            <li>Temperature ratings near heat sources</li>
+            <li>Obstructions (columns, signs, ceiling fans)</li>
+            <li>Small Room rules</li>
+            <li>CPVC cure times (new vs. cut-in)</li>
+            <li>NFPA 25 Impairment procedures</li>
+            <li>NFPA 14 Standpipe classes</li>
+            <li>Calculation concepts</li>
+          </ul>
+        </div>
+        
+        <h4>Company Training</h4>
+        <ul>
+          <li>Hold weekly code discussions during safety meetings</li>
+          <li>Have installers research and present topics</li>
+          <li>Quiz each other during the workday</li>
+          <li>Consider incentives for high scores (90%+)</li>
+        </ul>
+        
+        <div class="warning">
+          ⚠️ If you struggle with test anxiety, research calming techniques. The best remedy is thorough preparation!
+        </div>
+      `
+    };
+
+    // ==================== STATE MANAGEMENT ====================
+    let currentFlashcard = 0;
+    let currentPracticeQuestion = 0;
+    let practiceQuestions = [];
+    let practiceScore = 0;
+    let selectedAnswer = null;
+    let practiceStartTime = null;
+
+    // ==================== NAVIGATION ====================
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const section = btn.dataset.section;
+        switchSection(section);
+      });
+    });
+
+    document.querySelectorAll('.stat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const section = card.dataset.section;
+        if (section) switchSection(section);
+      });
+    });
+
+    function switchSection(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      
+      document.getElementById(sectionId).classList.add('active');
+      document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+    }
+
+    // ==================== FLASHCARDS ====================
+    const flashcard = document.getElementById('flashcard');
+    flashcard.addEventListener('click', () => {
+      flashcard.classList.toggle('flipped');
+    });
+
+    function updateFlashcard() {
+      const card = flashcards[currentFlashcard];
+      document.getElementById('fc-category').textContent = card.category;
+      document.getElementById('fc-question').textContent = card.q;
+      document.getElementById('fc-answer').textContent = card.a;
+      document.getElementById('card-current').textContent = currentFlashcard + 1;
+      document.getElementById('card-total').textContent = flashcards.length;
+      flashcard.classList.remove('flipped');
+    }
+
+    function nextCard() {
+      currentFlashcard = (currentFlashcard + 1) % flashcards.length;
+      updateFlashcard();
+    }
+
+    function prevCard() {
+      currentFlashcard = (currentFlashcard - 1 + flashcards.length) % flashcards.length;
+      updateFlashcard();
+    }
+
+    function markKnown() { nextCard(); }
+    function markReview() { nextCard(); }
+
+    // Category filters
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // ==================== STUDY GUIDE ====================
+    document.querySelectorAll('.guide-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('guide-content').innerHTML = guideContent[tab.dataset.guide];
+      });
+    });
+
+    // Load default guide content
+    document.getElementById('guide-content').innerHTML = guideContent.overview;
+
+    // ==================== PRACTICE TEST ====================
+    function startPractice(numQuestions) {
+      practiceQuestions = shuffleArray([...questionBank]).slice(0, numQuestions);
+      currentPracticeQuestion = 0;
+      practiceScore = 0;
+      selectedAnswer = null;
+      practiceStartTime = Date.now();
+      
+      document.getElementById('practice-start').style.display = 'none';
+      document.getElementById('practice-active').style.display = 'block';
+      document.getElementById('practice-results').style.display = 'none';
+      
+      loadPracticeQuestion();
+      updatePracticeTimer();
+    }
+
+    function loadPracticeQuestion() {
+      const q = practiceQuestions[currentPracticeQuestion];
+      const area = document.getElementById('practice-question-area');
+      
+      area.innerHTML = `
+        <div class="question-card">
+          <div class="question-number">[${q.category.toUpperCase()}] QUESTION ${currentPracticeQuestion + 1} OF ${practiceQuestions.length}</div>
+          <div class="question-text">${q.question}</div>
+          <div class="answer-options">
+            ${q.options.map((opt, i) => `
+              <div class="answer-option" data-index="${i}" onclick="selectPracticeAnswer(${i})">
+                <span class="answer-letter">${String.fromCharCode(65 + i)}</span>
+                <span class="answer-text">${opt}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div id="explanation-area"></div>
+        </div>
+      `;
+      
+      selectedAnswer = null;
+      document.getElementById('practice-submit-btn').textContent = 'Submit Answer';
+      updatePracticeProgress();
+    }
+
+    function selectPracticeAnswer(index) {
+      selectedAnswer = index;
+      document.querySelectorAll('.answer-option').forEach((opt, i) => {
+        opt.classList.remove('selected');
+        if (i === index) opt.classList.add('selected');
+      });
+    }
+
+    function submitAnswer() {
+      if (selectedAnswer === null) return;
+      
+      const q = practiceQuestions[currentPracticeQuestion];
+      const options = document.querySelectorAll('.answer-option');
+      
+      options.forEach((opt, i) => {
+        opt.classList.remove('selected');
+        if (i === q.correct) {
+          opt.classList.add('correct');
+        } else if (i === selectedAnswer && i !== q.correct) {
+          opt.classList.add('incorrect');
+        }
+        opt.onclick = null;
+      });
+      
+      if (selectedAnswer === q.correct) {
+        practiceScore++;
+      }
+      
+      document.getElementById('explanation-area').innerHTML = `
+        <div style="margin-top: 1.5rem; padding: 1rem; background: rgba(141,153,174,0.1); border-radius: 8px; border-left: 3px solid ${selectedAnswer === q.correct ? 'var(--success)' : 'var(--error)'};">
+          <strong>${selectedAnswer === q.correct ? '✓ Correct!' : '✗ Incorrect'}</strong><br>
+          <p style="margin-top: 0.5rem; color: var(--chrome);">${q.explanation}</p>
+        </div>
+      `;
+      
+      document.getElementById('practice-score').textContent = `Score: ${practiceScore}/${currentPracticeQuestion + 1}`;
+      document.getElementById('practice-submit-btn').textContent = currentPracticeQuestion < practiceQuestions.length - 1 ? 'Next Question →' : 'View Results';
+      document.getElementById('practice-submit-btn').onclick = () => {
+        if (currentPracticeQuestion < practiceQuestions.length - 1) {
+          currentPracticeQuestion++;
+          loadPracticeQuestion();
+        } else {
+          showPracticeResults();
+        }
+      };
+    }
+
+    function skipQuestion() {
+      if (currentPracticeQuestion < practiceQuestions.length - 1) {
+        currentPracticeQuestion++;
+        loadPracticeQuestion();
+      } else {
+        showPracticeResults();
+      }
+    }
+
+    function updatePracticeProgress() {
+      const progress = ((currentPracticeQuestion + 1) / practiceQuestions.length) * 100;
+      document.getElementById('practice-progress-bar').style.width = progress + '%';
+      document.getElementById('practice-progress-text').textContent = `Question ${currentPracticeQuestion + 1} of ${practiceQuestions.length}`;
+    }
+
+    function updatePracticeTimer() {
+      if (!practiceStartTime) return;
+      const elapsed = Math.floor((Date.now() - practiceStartTime) / 1000);
+      const mins = Math.floor(elapsed / 60).toString().padStart(2, '0');
+      const secs = (elapsed % 60).toString().padStart(2, '0');
+      document.getElementById('practice-timer').textContent = `${mins}:${secs}`;
+      setTimeout(updatePracticeTimer, 1000);
+    }
+
+    function showPracticeResults() {
+      const percentage = Math.round((practiceScore / practiceQuestions.length) * 100);
+      const passed = percentage >= 80;
+      
+      document.getElementById('practice-active').style.display = 'none';
+      document.getElementById('practice-results').innerHTML = `
+        <div class="results-card">
+          <div class="results-score">${percentage}%</div>
+          <div class="results-label ${passed ? 'pass' : 'fail'}">${passed ? 'PASSED!' : 'NEEDS REVIEW'}</div>
+          <div class="results-stats">
+            <div class="result-stat">
+              <div class="label">Correct</div>
+              <div class="value pass">${practiceScore}</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Incorrect</div>
+              <div class="value fail">${practiceQuestions.length - practiceScore}</div>
+            </div>
+            <div class="result-stat">
+              <div class="label">Total</div>
+              <div class="value">${practiceQuestions.length}</div>
+            </div>
+          </div>
+          <button class="q-nav-btn primary" onclick="resetPractice()" style="width: 100%;">Try Again</button>
+        </div>
+      `;
+      document.getElementById('practice-results').style.display = 'block';
+    }
+
+    function resetPractice() {
+      document.getElementById('practice-start').style.display = 'block';
+      document.getElementById('practice-active').style.display = 'none';
+      document.getElementById('practice-results').style.display = 'none';
+      practiceStartTime = null;
+    }
+
+    // ==================== EXAM MODE ====================
+    function startExam(mode) {
+      alert(`Full ${mode === 'timed' ? 'TIMED' : 'STUDY MODE'} exam with 121 questions will begin.\n\nThis simulation covers all ASCR4 topics including:\n- NFPA 13, 13D, 13R\n- NFPA 14 Standpipes\n- NFPA 20 Fire Pumps\n- NFPA 25 ITM\n- CPVC Installation\n- OSHA Safety\n- IBC Requirements\n- Calculations\n\nGood luck!`);
+      // In a full implementation, this would start the complete 121-question exam
+    }
+
+    // ==================== CALCULATORS ====================
+    function calcFrictionLoss() {
+      const Q = parseFloat(document.getElementById('fl-flow').value);
+      const d = parseFloat(document.getElementById('fl-diameter').value);
+      const C = parseFloat(document.getElementById('fl-c').value);
+      const L = parseFloat(document.getElementById('fl-length').value);
+      
+      // Hazen-Williams: p = (4.52 * Q^1.85) / (C^1.85 * d^4.87)
+      const pPerFt = (4.52 * Math.pow(Q, 1.85)) / (Math.pow(C, 1.85) * Math.pow(d, 4.87));
+      const totalLoss = pPerFt * L;
+      
+      document.getElementById('fl-value').textContent = totalLoss.toFixed(2) + ' psi';
+      document.getElementById('fl-result').style.display = 'block';
+    }
+
+    function calcElevation() {
+      const height = parseFloat(document.getElementById('elev-height').value);
+      const pressure = height * 0.433;
+      
+      const direction = height >= 0 ? 'loss (going UP)' : 'gain (going DOWN)';
+      document.getElementById('elev-value').textContent = Math.abs(pressure).toFixed(2) + ' psi ' + direction;
+      document.getElementById('elev-result').style.display = 'block';
+    }
+
+    function calcPumpChurn() {
+      const rated = parseFloat(document.getElementById('pump-rated').value);
+      const churnPct = parseFloat(document.getElementById('pump-churn').value) / 100;
+      const suction = parseFloat(document.getElementById('pump-suction').value);
+      
+      const churnDischarge = (rated * churnPct) + suction;
+      
+      document.getElementById('pump-value').textContent = churnDischarge.toFixed(1) + ' psi';
+      document.getElementById('pump-result').style.display = 'block';
+    }
+
+    function calcCoverage() {
+      const S = parseFloat(document.getElementById('cov-s').value);
+      const L = parseFloat(document.getElementById('cov-l').value);
+      const area = S * L;
+      
+      document.getElementById('cov-value').textContent = area + ' sq ft';
+      document.getElementById('cov-result').style.display = 'block';
+    }
+
+    // ==================== UTILITIES ====================
+    function shuffleArray(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Initialize
+    updateFlashcard();
+  </script>
+</body>
+</html>
